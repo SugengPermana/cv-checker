@@ -18,22 +18,45 @@ export default function LoadingPage() {
   ];
 
   useEffect(() => {
-    // Check if we have review data already in sessionStorage
+    // Check if direct navigation with no stored file/data
+    const fileData = sessionStorage.getItem("pendingFileText");
     const existing = sessionStorage.getItem("cvReviewResult");
-    if (!existing) {
-      // If direct navigation with no stored file/data, back home
-      const fileData = sessionStorage.getItem("pendingFileText");
-      if (!fileData) {
-        router.push("/");
-        return;
-      }
-    } else {
+    
+    if (!existing && !fileData) {
+      router.push("/");
+      return;
+    }
+
+    if (existing) {
       setApiDone(true);
     }
+
+    // Poll for API completion
+    const checkStatus = setInterval(() => {
+      const result = sessionStorage.getItem("cvReviewResult");
+      const err = sessionStorage.getItem("cvReviewError");
+      
+      if (result) {
+        setApiDone(true);
+        clearInterval(checkStatus);
+      } else if (err) {
+        setError(err);
+        clearInterval(checkStatus);
+      }
+    }, 500);
 
     // Step sequence timer
     const interval = setInterval(() => {
       setActiveStep((prev) => {
+        // Jika ada error, hentikan animasi
+        if (sessionStorage.getItem("cvReviewError")) {
+          return prev;
+        }
+        // Tahan di step ke-3 (index 2) jika API belum selesai
+        const isApiNotDone = !sessionStorage.getItem("cvReviewResult");
+        if (prev === 2 && isApiNotDone) {
+          return prev;
+        }
         if (prev < steps.length) {
           return prev + 1;
         }
@@ -41,18 +64,21 @@ export default function LoadingPage() {
       });
     }, 1600);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      clearInterval(checkStatus);
+    };
   }, [router, steps.length]);
 
   // When step reaches 4 and API is done, redirect to results with transition
   useEffect(() => {
-    if (activeStep >= 4) {
+    if (activeStep >= 4 && apiDone && !error) {
       const timeout = setTimeout(() => {
         router.push("/results");
       }, 800);
       return () => clearTimeout(timeout);
     }
-  }, [activeStep, router]);
+  }, [activeStep, apiDone, error, router]);
 
   return (
     <div className="min-h-screen bg-[#F5F3EF] text-black flex flex-col font-sans">
@@ -95,7 +121,6 @@ export default function LoadingPage() {
             {/* 4 Sequential Steps */}
             <div className="space-y-6 relative">
               {/* Connecting vertical line */}
-              <div className="absolute left-[19px] top-4 bottom-4 w-1 bg-gray-200 border-x border-black -z-0" />
 
               {steps.map((step, idx) => {
                 const isDone = activeStep > idx;

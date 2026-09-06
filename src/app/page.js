@@ -24,12 +24,13 @@ export default function Home() {
     // Save pending marker
     sessionStorage.setItem("pendingFileText", "1");
     sessionStorage.removeItem("cvReviewResult");
+    sessionStorage.removeItem("cvReviewError");
 
     // Immediately navigate to loading screen for responsive UX
     router.push("/loading");
 
     try {
-      const res = await fetch("/api/review", {
+      const res = await fetch("http://localhost:5000/api/review", {
         method: "POST",
         body: formData,
       });
@@ -45,6 +46,7 @@ export default function Home() {
       console.error(err);
       setError(err.message);
       setLoading(false);
+      sessionStorage.setItem("cvReviewError", err.message);
     }
   };
 
@@ -93,13 +95,13 @@ export default function Home() {
         {/* Feature Badges */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
           <div className="bg-white border-2 border-black p-3 shadow-[2px_2px_0px_#111]">
-            <span className="font-black text-xs uppercase text-gray-800">⚡ Skoring ATS Instan</span>
+            <span className="font-black text-xs uppercase text-gray-800">Skoring ATS Instan</span>
           </div>
           <div className="bg-white border-2 border-black p-3 shadow-[2px_2px_0px_#111]">
-            <span className="font-black text-xs uppercase text-gray-800">🎯 5 Kategori Evaluasi</span>
+            <span className="font-black text-xs uppercase text-gray-800">5 Kategori Evaluasi</span>
           </div>
           <div className="bg-white border-2 border-black p-3 shadow-[2px_2px_0px_#111]">
-            <span className="font-black text-xs uppercase text-gray-800">🔒 Privasi 100% Aman</span>
+            <span className="font-black text-xs uppercase text-gray-800">Privasi 100% Aman</span>
           </div>
         </div>
 
