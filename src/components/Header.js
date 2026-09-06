@@ -62,19 +62,6 @@ export default function Header({ currentStep = 1 }) {
             <span className="hidden xs:inline">Laporan</span>
           </div>
         </div>
-
-        {/* Right tools (Language dropdown only - Masuk & Daftar REMOVED) */}
-        <div className="flex items-center gap-2">
-          <select 
-            aria-label="Pilih Bahasa"
-            className="bg-white border-2 border-black font-bold text-xs sm:text-sm px-2 py-1 shadow-[2px_2px_0px_#111] cursor-pointer outline-none focus:bg-[#FFD23F]"
-            defaultValue="ID"
-          >
-            <option value="ID">🇮🇩 ID</option>
-            <option value="EN">🇺🇸 EN</option>
-          </select>
-        </div>
-
       </div>
     </header>
   );
