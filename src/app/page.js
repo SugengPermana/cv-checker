@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Header from "@/components/Header";
 import UploadZone from "@/components/UploadZone";
 
 export default function Home() {
@@ -16,8 +17,16 @@ export default function Home() {
     setLoading(true);
     setError("");
 
+    // Prepare review fetch
     const formData = new FormData();
     formData.append("file", file);
+
+    // Save pending marker
+    sessionStorage.setItem("pendingFileText", "1");
+    sessionStorage.removeItem("cvReviewResult");
+
+    // Immediately navigate to loading screen for responsive UX
+    router.push("/loading");
 
     try {
       const res = await fetch("/api/review", {
@@ -28,47 +37,73 @@ export default function Home() {
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.error || "Terjadi kesalahan.");
+        throw new Error(data.error || "Terjadi kesalahan saat memproses CV.");
       }
 
       sessionStorage.setItem("cvReviewResult", JSON.stringify(data.data));
-      router.push("/results");
     } catch (err) {
+      console.error(err);
       setError(err.message);
       setLoading(false);
     }
   };
 
   return (
-    <main className="max-w-3xl mx-auto px-4 py-16">
-      <div className="text-center mb-12">
-        <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tight mb-4 border-b-4 border-black pb-4 inline-block bg-yellow-300 px-4 py-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-          AI CV Checker
-        </h1>
-        <p className="text-lg fon font-semibold mt-4">
-          Cek Cv mu sebelum dilihat HRD
-        </p>
-      </div>
+    <div className="min-h-screen bg-[#F5F3EF] font-sans flex flex-col">
+      <Header currentStep={1} />
 
-      <UploadZone selectedFile={file} onFileSelect={setFile} />
-
-      {error && (
-        <div className="mt-6 border-4 border-black bg-rose-200 p-4 font-bold text-rose-800 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-          {error}
+      <main className="max-w-4xl mx-auto px-4 py-10 flex-1 flex flex-col justify-center">
+        
+        {/* Hero Section */}
+        <div className="text-center mb-10">
+          <div className="inline-block bg-[#FFD23F] border-3 border-black px-4 py-1.5 shadow-[4px_4px_0px_#111] font-black text-xs uppercase tracking-wider mb-4">
+            ⚡ AI-Powered ATS Resume Scanner
+          </div>
+          <h1 className="text-4xl sm:text-6xl font-black uppercase tracking-tight mb-4 text-black">
+            Cek CV-mu Sebelum <br className="hidden sm:inline" /> Dilihat HRD
+          </h1>
+          <p className="text-base sm:text-lg font-bold text-gray-700 max-w-xl mx-auto">
+            Dapatkan skor ATS instan, perbaiki tata bahasa, dan optimalkan pencapaian kerja dengan standar rekrutmen terbaru.
+          </p>
         </div>
-      )}
 
-      {file && (
-        <div className="mt-8 text-center">
-          <button
-            onClick={handleReview}
-            disabled={loading}
-            className="border-4 border-black bg-emerald-400 hover:bg-emerald-500 font-black px-8 py-4 text-xl uppercase shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] disabled:opacity-50"
-          >
-            {loading ? "Menganalisis CV..." : "Mulai Review CV Sekarang"}
-          </button>
+        {/* Upload Zone */}
+        <div className="bg-white border-4 border-black p-6 sm:p-8 shadow-[6px_6px_0px_#111] mb-6">
+          <UploadZone selectedFile={file} onFileSelect={setFile} />
+
+          {error && (
+            <div className="mt-6 border-3 border-black bg-rose-200 p-4 font-black text-rose-900 shadow-[3px_3px_0px_#111] text-sm">
+              ⚠️ {error}
+            </div>
+          )}
+
+          {file && (
+            <div className="mt-8 text-center">
+              <button
+                onClick={handleReview}
+                disabled={loading}
+                className="w-full sm:w-auto border-4 border-black bg-[#2ECC71] hover:bg-[#27ae60] text-black font-black px-8 py-4 text-lg sm:text-xl uppercase shadow-[6px_6px_0px_#111] transition-all active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0px_#111] disabled:opacity-50"
+              >
+                {loading ? "Memproses CV..." : "Check ATS & Review CV Sekarang →"}
+              </button>
+            </div>
+          )}
         </div>
-      )}
-    </main>
+
+        {/* Feature Badges */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+          <div className="bg-white border-2 border-black p-3 shadow-[2px_2px_0px_#111]">
+            <span className="font-black text-xs uppercase text-gray-800">⚡ Skoring ATS Instan</span>
+          </div>
+          <div className="bg-white border-2 border-black p-3 shadow-[2px_2px_0px_#111]">
+            <span className="font-black text-xs uppercase text-gray-800">🎯 5 Kategori Evaluasi</span>
+          </div>
+          <div className="bg-white border-2 border-black p-3 shadow-[2px_2px_0px_#111]">
+            <span className="font-black text-xs uppercase text-gray-800">🔒 Privasi 100% Aman</span>
+          </div>
+        </div>
+
+      </main>
+    </div>
   );
 }
