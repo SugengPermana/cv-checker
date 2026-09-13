@@ -98,8 +98,8 @@ export default function HistoryPage() {
     <div className="min-h-screen bg-[#F5F3EF] font-sans flex flex-col">
       <Header currentStep={1} />
 
-      <main className="w-full max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 flex-1 min-w-0">
-        <div className="mb-5 sm:mb-6">
+      <main className="w-full lg:max-w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 flex-1 min-w-0">
+        <div className="mb-5 sm:mb-6">z
           <UserBar />
         </div>
 

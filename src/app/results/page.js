@@ -125,7 +125,7 @@ export default function ResultsPage() {
     <div className="min-h-screen bg-[#F5F3EF] text-black font-sans pb-16">
       <Header currentStep={3} />
 
-      <main className="max-w-full px-3 sm:px-4 pt-4 sm:pt-6 md:pt-10 min-w-0 overflow-x-hidden">
+      <main className="max-w-full px-3 sm:px-4 pt-4 sm:pt-6 md:pt-10 min-w-0">
         
         {/* Top Header Banner */}
         <div className="bg-white border-4 border-black p-3 sm:p-6 mb-5 sm:mb-8 shadow-[4px_4px_0px_#111] sm:shadow-[6px_6px_0px_#111] flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-between gap-3 sm:gap-4 min-w-0">
@@ -153,10 +153,11 @@ export default function ResultsPage() {
         </div>
 
         {/* 2 Column Layout: Left Sidebar (~25%), Right Detail Accordions (~75%) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-start min-w-0">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 min-w-0">
           
-          {/* Left Sidebar Score Card */}
-          <div className="lg:col-span-4 space-y-4 sm:space-y-6 lg:sticky lg:top-24 min-w-0">
+          {/* Left Sidebar Score Card — inner sticky so the grid column can stretch with the right column */}
+          <aside className="lg:col-span-4 min-w-0">
+            <div className="space-y-4 sm:space-y-6 lg:sticky lg:top-24 lg:z-10">
             
             {/* Total Score Card */}
             <div className="bg-white border-4 border-black p-4 sm:p-6 shadow-[4px_4px_0px_#111] sm:shadow-[6px_6px_0px_#111] min-w-0">
@@ -220,8 +221,8 @@ export default function ResultsPage() {
                 })}
               </div>
             </div>
-
-          </div>
+            </div>
+          </aside>
 
           {/* Right Main Accordion Section */}
           <div className="lg:col-span-8 space-y-4 sm:space-y-6 min-w-0">
