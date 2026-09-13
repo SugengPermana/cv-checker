@@ -1,0 +1,110 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/context/AuthContext";
+
+function getDisplayName(user, profile) {
+  if (profile?.display_name) return profile.display_name;
+  if (user?.user_metadata?.display_name) return user.user_metadata.display_name;
+  if (user?.email) return user.email.split("@")[0];
+  return "User";
+}
+
+export default function UserBar() {
+  const router = useRouter();
+  const { user, profile, loading, signOut, configured } = useAuth();
+
+  const handleLogout = async () => {
+    try {
+      await signOut();
+      router.push("/");
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="w-full bg-white border-4 border-black rounded-xl p-4 shadow-[4px_4px_0px_#111] animate-pulse">
+        <div className="h-10 bg-gray-200 border-2 border-black/10 rounded" />
+      </div>
+    );
+  }
+
+  if (!user) {
+    return (
+      <div className="w-full bg-white border-4 border-black rounded-xl p-4 sm:p-5 shadow-[4px_4px_0px_#111] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#3B6FE0] mb-1">
+            Akun CV.AI
+          </p>
+          <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight">
+            Tamu
+            <span className="inline-block w-0.5 h-6 sm:h-7 bg-black ml-1 align-middle animate-pulse" />
+          </h2>
+          <p className="text-xs font-bold text-gray-600 mt-1">
+            Login untuk simpan history review CV kamu.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href="/login"
+            className="border-3 border-black bg-[#FFD23F] hover:bg-[#ffe066] font-black text-xs uppercase px-4 py-2.5 shadow-[3px_3px_0px_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111]"
+          >
+            Login
+          </Link>
+          <Link
+            href="/register"
+            className="border-3 border-black bg-white hover:bg-gray-50 font-black text-xs uppercase px-4 py-2.5 shadow-[3px_3px_0px_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111]"
+          >
+            Daftar
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  const name = getDisplayName(user, profile);
+
+  return (
+    <div className="w-full bg-white border-4 border-black rounded-xl p-4 sm:p-5 shadow-[4px_4px_0px_#111] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="min-w-0">
+        <p className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#3B6FE0] mb-1">
+          Profil Pengguna · CV.AI
+        </p>
+        <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight truncate">
+          {name}
+          <span className="inline-block w-0.5 h-7 sm:h-8 bg-black ml-1.5 align-middle animate-pulse" />
+        </h2>
+        <p className="text-xs font-bold text-gray-600 mt-1 truncate">
+          {user.email}
+        </p>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <Link
+          href="/history"
+          className="border-3 border-black bg-[#FFD23F] hover:bg-[#ffe066] font-black text-xs uppercase px-4 py-2.5 shadow-[3px_3px_0px_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111] flex items-center gap-2"
+        >
+          <span aria-hidden>⏱</span>
+          History
+        </Link>
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="border-3 border-black bg-[#EF4444] hover:bg-[#dc2626] text-white font-black text-xs uppercase px-4 py-2.5 shadow-[3px_3px_0px_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111] flex items-center gap-2"
+        >
+          <span aria-hidden>⎋</span>
+          Keluar
+        </button>
+      </div>
+
+      {!configured && (
+        <p className="text-[10px] font-bold text-amber-700 w-full">
+          Supabase env belum diisi — auth belum aktif.
+        </p>
+      )}
+    </div>
+  );
+}

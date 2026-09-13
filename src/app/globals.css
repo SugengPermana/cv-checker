@@ -13,3 +13,108 @@
     font-family: var(--font-space), sans-serif;
   }
 }
+
+@layer utilities {
+  @keyframes loading-shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  @keyframes loading-scan {
+    0% { top: 0%; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+  }
+
+  @keyframes loading-progress-glow {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.25); }
+  }
+
+  @keyframes loading-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  @keyframes loading-dot {
+    0%, 80%, 100% { opacity: 0.25; transform: scale(0.85); }
+    40% { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes loading-bar-stripe {
+    0% { background-position: 0 0; }
+    100% { background-position: 40px 0; }
+  }
+
+  @keyframes loading-ring-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  @keyframes loading-step-in {
+    from { opacity: 0; transform: translateX(-8px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .animate-loading-shimmer {
+    animation: loading-shimmer 1.4s ease-in-out infinite;
+  }
+
+  .animate-loading-scan {
+    animation: loading-scan 2.8s ease-in-out infinite;
+  }
+
+  .animate-loading-progress-glow {
+    animation: loading-progress-glow 1.6s ease-in-out infinite;
+  }
+
+  .animate-loading-float {
+    animation: loading-float 2s ease-in-out infinite;
+  }
+
+  .animate-loading-bar-stripe {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 8px,
+      rgba(255, 255, 255, 0.25) 8px,
+      rgba(255, 255, 255, 0.25) 16px
+    );
+    background-size: 40px 40px;
+    animation: loading-bar-stripe 0.7s linear infinite;
+  }
+
+  .animate-loading-ring-spin {
+    animation: loading-ring-spin 1.2s linear infinite;
+  }
+
+  .animate-loading-step-in {
+    animation: loading-step-in 0.35s ease-out both;
+  }
+
+  .animate-loading-dot {
+    animation: loading-dot 1.2s ease-in-out infinite;
+  }
+
+  .animate-loading-dot-delay-1 {
+    animation-delay: 0.15s;
+  }
+
+  .animate-loading-dot-delay-2 {
+    animation-delay: 0.3s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-loading-shimmer,
+    .animate-loading-scan,
+    .animate-loading-progress-glow,
+    .animate-loading-float,
+    .animate-loading-bar-stripe,
+    .animate-loading-ring-spin,
+    .animate-loading-step-in,
+    .animate-loading-dot {
+      animation: none !important;
+    }
+  }
+}

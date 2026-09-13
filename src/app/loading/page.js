@@ -9,12 +9,20 @@ export default function LoadingPage() {
   const [activeStep, setActiveStep] = useState(0); // 0, 1, 2, 3, 4 (4 = all complete)
   const [apiDone, setApiDone] = useState(false);
   const [error, setError] = useState(null);
+  const [statusTick, setStatusTick] = useState(0);
 
   const steps = [
     { title: "Membaca resume kamu", sub: "Parsing your resume" },
     { title: "Menganalisis pengalaman kerja", sub: "Analyzing your experience" },
     { title: "Mengekstrak keahlian kamu", sub: "Extracting your skills" },
     { title: "Menyusun rekomendasi", sub: "Generating recommendations" },
+  ];
+
+  const statusMessages = [
+    "Memindai struktur ATS...",
+    "Mengecek pencapaian terukur...",
+    "Menilai ejaan & tata bahasa...",
+    "Menyusun saran perbaikan...",
   ];
 
   useEffect(() => {
@@ -64,9 +72,14 @@ export default function LoadingPage() {
       });
     }, 1600);
 
+    const statusInterval = setInterval(() => {
+      setStatusTick((prev) => prev + 1);
+    }, 1800);
+
     return () => {
       clearInterval(interval);
       clearInterval(checkStatus);
+      clearInterval(statusInterval);
     };
   }, [router, steps.length]);
 
@@ -79,6 +92,9 @@ export default function LoadingPage() {
       return () => clearTimeout(timeout);
     }
   }, [activeStep, apiDone, error, router]);
+
+  const progressPct = Math.min((activeStep / 4) * 100, 100);
+  const liveStatus = statusMessages[statusTick % statusMessages.length];
 
   return (
     <div className="min-h-screen bg-[#F5F3EF] text-black flex flex-col font-sans">
@@ -95,13 +111,26 @@ export default function LoadingPage() {
             {/* Subtle tinted top stripe */}
             <div className="absolute top-0 left-0 right-0 h-3 bg-[#3B6FE0]" />
 
-            <div className="flex items-center justify-between mb-6 pt-2">
+            {/* Animated scan line across the panel */}
+            {!error && (
+              <div
+                className="pointer-events-none absolute left-0 right-0 h-0.5 bg-[#3B6FE0]/70 shadow-[0_0_12px_#3B6FE0] animate-loading-scan z-20"
+                aria-hidden
+              />
+            )}
+
+            <div className="flex items-center justify-between mb-6 pt-2 relative z-10">
               <div>
                 <span className="inline-block bg-[#FFD23F] text-black border-2 border-black text-xs font-extrabold px-2.5 py-0.5 uppercase tracking-wider mb-2 shadow-[2px_2px_0px_#111]">
                   AI Processing Engine
                 </span>
-                <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight">
-                  Analisis AI Berjalan...
+                <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight flex items-center gap-2">
+                  Analisis AI Berjalan
+                  <span className="inline-flex gap-1 ml-1" aria-hidden>
+                    <span className="w-1.5 h-1.5 rounded-full bg-black animate-loading-dot" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-black animate-loading-dot animate-loading-dot-delay-1" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-black animate-loading-dot animate-loading-dot-delay-2" />
+                  </span>
                 </h2>
               </div>
               <div className="hidden sm:flex items-center gap-2 bg-[#F5F3EF] border-2 border-black px-3 py-1 text-xs font-black">
@@ -111,17 +140,23 @@ export default function LoadingPage() {
             </div>
 
             {/* Overall animated progress connector bar */}
-            <div className="w-full bg-gray-200 border-2 border-black h-4 mb-8 overflow-hidden shadow-[2px_2px_0px_#111]">
+            <div className="w-full bg-gray-200 border-2 border-black h-4 mb-3 overflow-hidden shadow-[2px_2px_0px_#111] relative z-10">
               <div
-                className="bg-[#3B6FE0] h-full transition-all duration-500 ease-out border-r-2 border-black"
-                style={{ width: `${Math.min((activeStep / 4) * 100, 100)}%` }}
-              />
+                className="bg-[#3B6FE0] h-full transition-all duration-500 ease-out border-r-2 border-black relative overflow-hidden animate-loading-progress-glow"
+                style={{ width: `${progressPct}%` }}
+              >
+                {!error && activeStep < 4 && (
+                  <div className="absolute inset-0 animate-loading-bar-stripe" />
+                )}
+              </div>
             </div>
 
-            {/* 4 Sequential Steps */}
-            <div className="space-y-6 relative">
-              {/* Connecting vertical line */}
+            <p className="text-xs font-bold text-[#3B6FE0] mb-8 relative z-10 min-h-[1rem] transition-opacity duration-300">
+              {error ? "Proses dihentikan" : liveStatus}
+            </p>
 
+            {/* 4 Sequential Steps */}
+            <div className="space-y-6 relative z-10">
               {steps.map((step, idx) => {
                 const isDone = activeStep > idx;
                 const isActive = activeStep === idx;
@@ -132,7 +167,7 @@ export default function LoadingPage() {
                     key={idx}
                     className={`relative z-10 flex items-start gap-4 p-4 border-2 transition-all duration-300 ${
                       isActive
-                        ? "bg-[#3B6FE0]/10 border-black shadow-[4px_4px_0px_#111] translate-x-1"
+                        ? "bg-[#3B6FE0]/10 border-black shadow-[4px_4px_0px_#111] translate-x-1 animate-loading-step-in"
                         : isDone
                         ? "bg-white border-black"
                         : "bg-gray-50 border-gray-300 opacity-60"
@@ -141,7 +176,7 @@ export default function LoadingPage() {
                     {/* Status Icon */}
                     <div className="shrink-0 mt-0.5">
                       {isDone ? (
-                        <div className="w-10 h-10 rounded-full bg-[#2ECC71] border-2 border-black flex items-center justify-center font-black text-black shadow-[2px_2px_0px_#111]">
+                        <div className="w-10 h-10 rounded-full bg-[#2ECC71] border-2 border-black flex items-center justify-center font-black text-black shadow-[2px_2px_0px_#111] animate-loading-step-in">
                           ✓
                         </div>
                       ) : isActive ? (
@@ -179,6 +214,11 @@ export default function LoadingPage() {
                           CV Berhasil diproses
                         </p>
                       )}
+                      {isPending && (
+                        <p className="text-xs font-bold text-gray-400 mt-0.5">
+                          Menunggu...
+                        </p>
+                      )}
                     </div>
                   </div>
                 );
@@ -186,7 +226,7 @@ export default function LoadingPage() {
             </div>
 
             {error && (
-              <div className="mt-6 border-4 border-black bg-rose-200 p-5 shadow-[4px_4px_0px_#111]">
+              <div className="mt-6 border-4 border-black bg-rose-200 p-5 shadow-[4px_4px_0px_#111] relative z-10">
                 <div className="flex items-start gap-3 mb-4">
                   <span className="text-2xl shrink-0">⚠️</span>
                   <div>
@@ -215,15 +255,29 @@ export default function LoadingPage() {
 
             {/* Skeleton Ring Score */}
             <div className="flex flex-col items-center justify-center py-6 bg-[#F5F3EF] border-2 border-black mb-6 shadow-[3px_3px_0px_#111]">
-              <div className="w-28 h-28 rounded-full border-4 border-black bg-gray-200 flex items-center justify-center relative overflow-hidden shadow-[2px_2px_0px_#111]">
-                {/* Skeleton shimmer circle */}
-                <div className="absolute inset-0 bg-gradient-to-r from-gray-200 via-gray-300 to-gray-200 animate-pulse" />
-                <span className="relative z-10 font-black text-2xl text-gray-400">
-                  ???
-                </span>
+              <div className="relative w-28 h-28 animate-loading-float">
+                {/* Spinning dashed ring */}
+                <div
+                  className="absolute inset-0 rounded-full border-4 border-dashed border-black/30 animate-loading-ring-spin"
+                  aria-hidden
+                />
+                <div className="w-28 h-28 rounded-full border-4 border-black bg-gray-200 flex items-center justify-center relative overflow-hidden shadow-[2px_2px_0px_#111]">
+                  {/* Skeleton shimmer circle */}
+                  <div className="absolute inset-0 overflow-hidden">
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/60 to-transparent animate-loading-shimmer" />
+                  </div>
+                  <span className="relative z-10 font-black text-2xl text-gray-400">
+                    ???
+                  </span>
+                </div>
               </div>
-              <p className="text-xs font-extrabold uppercase mt-3 text-gray-600 tracking-wider">
-                Menghitung Skor...
+              <p className="text-xs font-extrabold uppercase mt-3 text-gray-600 tracking-wider flex items-center gap-1.5">
+                Menghitung Skor
+                <span className="inline-flex gap-0.5" aria-hidden>
+                  <span className="w-1 h-1 rounded-full bg-gray-500 animate-loading-dot" />
+                  <span className="w-1 h-1 rounded-full bg-gray-500 animate-loading-dot animate-loading-dot-delay-1" />
+                  <span className="w-1 h-1 rounded-full bg-gray-500 animate-loading-dot animate-loading-dot-delay-2" />
+                </span>
               </p>
             </div>
 
@@ -231,13 +285,18 @@ export default function LoadingPage() {
             <div className="space-y-4 mb-6">
               {[
                 "Konten",
-                "Bagian/Struktur",
+                "Tampilan/Struktur",
                 "Kelengkapan ATS",
                 "Penyesuaian"
               ].map((category, i) => (
                 <div key={i} className="flex items-center justify-between text-xs font-bold">
                   <span className="uppercase text-gray-700">{category}</span>
-                  <div className="w-24 h-4 bg-gray-200 border border-black animate-pulse shadow-[1px_1px_0px_#111]" />
+                  <div className="w-24 h-4 bg-gray-200 border border-black shadow-[1px_1px_0px_#111] overflow-hidden relative">
+                    <div
+                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white/70 to-transparent animate-loading-shimmer"
+                      style={{ animationDelay: `${i * 0.2}s` }}
+                    />
+                  </div>
                 </div>
               ))}
             </div>

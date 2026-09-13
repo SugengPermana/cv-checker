@@ -42,7 +42,7 @@ export default function UploadZone({ onFileSelect, selectedFile }) {
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className={`border-4 border-black p-8 text-center rounded-none shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer bg-amber-100 ${
+      className={`border-4 border-black p-8 text-center rounded-none shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer bg-amber-100 w-full min-h-[220px] lg:min-h-0 h-full flex flex-col ${
         isDragging ? 'bg-amber-200 border-dashed' : ''
       }`}
     >
@@ -53,11 +53,11 @@ export default function UploadZone({ onFileSelect, selectedFile }) {
         className="hidden"
         onChange={handleFileChange}
       />
-      <label htmlFor="cvFile" className="cursor-pointer block">
+      <label htmlFor="cvFile" className="cursor-pointer flex-1 flex flex-col items-center justify-center">
         {selectedFile ? (
           <div>
             <p className="font-bold text-lg mb-2">File Terpilih:</p>
-            <p className="underline font-mono text-xl">{selectedFile.name}</p>
+            <p className="underline font-mono text-xl break-all">{selectedFile.name}</p>
             <p className="text-sm mt-2 text-gray-600">Klik atau drag untuk mengganti file</p>
           </div>
         ) : (
