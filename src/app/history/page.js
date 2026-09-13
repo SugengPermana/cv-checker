@@ -98,23 +98,23 @@ export default function HistoryPage() {
     <div className="min-h-screen bg-[#F5F3EF] font-sans flex flex-col">
       <Header currentStep={1} />
 
-      <main className="w-full max-w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1">
-        <div className="mb-6">
+      <main className="w-full max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 flex-1 min-w-0">
+        <div className="mb-5 sm:mb-6">
           <UserBar />
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-          <div>
-            <p className="text-xs font-black uppercase tracking-wider text-[#3B6FE0] mb-1">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-5 sm:mb-6">
+          <div className="min-w-0">
+            <p className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#3B6FE0] mb-1">
               Riwayat Analisis
             </p>
-            <h1 className="text-3xl sm:text-4xl font-black uppercase tracking-tight">
+            <h1 className="text-2xl sm:text-4xl font-black uppercase tracking-tight">
               History CV
             </h1>
           </div>
           <Link
             href="/"
-            className="border-3 border-black bg-[#FFD23F] hover:bg-[#ffe066] font-black text-xs uppercase px-4 py-2.5 shadow-[3px_3px_0px_#111] text-center"
+            className="w-full sm:w-auto text-center border-3 border-black bg-[#FFD23F] hover:bg-[#ffe066] font-black text-xs uppercase px-4 py-2.5 shadow-[3px_3px_0px_#111]"
           >
             ← Kembali ke Checker
           </Link>
@@ -142,8 +142,8 @@ export default function HistoryPage() {
             </p>
           </div>
         ) : items.length === 0 ? (
-          <div className="bg-white border-4 border-black p-10 shadow-[6px_6px_0px_#111] text-center">
-            <p className="text-xl font-black uppercase mb-2">Belum ada history</p>
+          <div className="bg-white border-4 border-black p-5 sm:p-10 shadow-[4px_4px_0px_#111] sm:shadow-[6px_6px_0px_#111] text-center">
+            <p className="text-lg sm:text-xl font-black uppercase mb-2">Belum ada history</p>
             <p className="text-sm font-bold text-gray-600 mb-2">
               Review CV saat login — hasilnya akan tersimpan di sini.
             </p>
@@ -164,7 +164,7 @@ export default function HistoryPage() {
                 key={item.id}
                 type="button"
                 onClick={() => openResult(item.id)}
-                className="text-left bg-white border-4 border-black p-5 shadow-[4px_4px_0px_#111] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_#111] transition-all"
+                className="text-left bg-white border-4 border-black p-3 sm:p-5 shadow-[3px_3px_0px_#111] sm:shadow-[4px_4px_0px_#111] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_#111] transition-all min-w-0 overflow-hidden"
               >
                 <div className="flex items-start justify-between gap-3 mb-3">
                   <div className="min-w-0">

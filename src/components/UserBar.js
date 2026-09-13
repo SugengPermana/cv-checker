@@ -34,29 +34,29 @@ export default function UserBar() {
 
   if (!user) {
     return (
-      <div className="w-full bg-white border-4 border-black rounded-xl p-4 sm:p-5 shadow-[4px_4px_0px_#111] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
+      <div className="w-full min-w-0 bg-white border-4 border-black rounded-xl p-3 sm:p-5 shadow-[4px_4px_0px_#111] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+        <div className="min-w-0">
           <p className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#3B6FE0] mb-1">
             Akun CV.AI
           </p>
-          <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight">
+          <h2 className="text-lg sm:text-2xl font-black uppercase tracking-tight">
             Tamu
-            <span className="inline-block w-0.5 h-6 sm:h-7 bg-black ml-1 align-middle animate-pulse" />
+            <span className="inline-block w-0.5 h-5 sm:h-7 bg-black ml-1 align-middle animate-pulse" />
           </h2>
-          <p className="text-xs font-bold text-gray-600 mt-1">
+          <p className="text-[11px] sm:text-xs font-bold text-gray-600 mt-1">
             Login untuk simpan history review CV kamu.
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 w-full sm:w-auto">
           <Link
             href="/login"
-            className="border-3 border-black bg-[#FFD23F] hover:bg-[#ffe066] font-black text-xs uppercase px-4 py-2.5 shadow-[3px_3px_0px_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111]"
+            className="flex-1 sm:flex-none text-center border-3 border-black bg-[#FFD23F] hover:bg-[#ffe066] font-black text-xs uppercase px-3 sm:px-4 py-2.5 shadow-[3px_3px_0px_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111]"
           >
             Login
           </Link>
           <Link
             href="/register"
-            className="border-3 border-black bg-white hover:bg-gray-50 font-black text-xs uppercase px-4 py-2.5 shadow-[3px_3px_0px_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111]"
+            className="flex-1 sm:flex-none text-center border-3 border-black bg-white hover:bg-gray-50 font-black text-xs uppercase px-3 sm:px-4 py-2.5 shadow-[3px_3px_0px_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111]"
           >
             Daftar
           </Link>
@@ -68,24 +68,24 @@ export default function UserBar() {
   const name = getDisplayName(user, profile);
 
   return (
-    <div className="w-full bg-white border-4 border-black rounded-xl p-4 sm:p-5 shadow-[4px_4px_0px_#111] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div className="w-full min-w-0 bg-white border-4 border-black rounded-xl p-3 sm:p-5 shadow-[4px_4px_0px_#111] flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
       <div className="min-w-0">
         <p className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#3B6FE0] mb-1">
           Profil Pengguna · CV.AI
         </p>
-        <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight truncate">
+        <h2 className="text-xl sm:text-3xl font-black uppercase tracking-tight truncate">
           {name}
-          <span className="inline-block w-0.5 h-7 sm:h-8 bg-black ml-1.5 align-middle animate-pulse" />
+          <span className="inline-block w-0.5 h-6 sm:h-8 bg-black ml-1.5 align-middle animate-pulse" />
         </h2>
-        <p className="text-xs font-bold text-gray-600 mt-1 truncate">
+        <p className="text-[11px] sm:text-xs font-bold text-gray-600 mt-1 truncate">
           {user.email}
         </p>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 shrink-0">
+      <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto shrink-0">
         <Link
           href="/history"
-          className="border-3 border-black bg-[#FFD23F] hover:bg-[#ffe066] font-black text-xs uppercase px-4 py-2.5 shadow-[3px_3px_0px_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111] flex items-center gap-2"
+          className="flex-1 sm:flex-none justify-center border-3 border-black bg-[#FFD23F] hover:bg-[#ffe066] font-black text-xs uppercase px-3 sm:px-4 py-2.5 shadow-[3px_3px_0px_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111] flex items-center gap-2"
         >
           <span aria-hidden>⏱</span>
           History
@@ -93,7 +93,7 @@ export default function UserBar() {
         <button
           type="button"
           onClick={handleLogout}
-          className="border-3 border-black bg-[#EF4444] hover:bg-[#dc2626] text-white font-black text-xs uppercase px-4 py-2.5 shadow-[3px_3px_0px_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111] flex items-center gap-2"
+          className="flex-1 sm:flex-none justify-center border-3 border-black bg-[#EF4444] hover:bg-[#dc2626] text-white font-black text-xs uppercase px-3 sm:px-4 py-2.5 shadow-[3px_3px_0px_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111] flex items-center gap-2"
         >
           <span aria-hidden>⎋</span>
           Keluar

@@ -100,13 +100,13 @@ export default function LoadingPage() {
     <div className="min-h-screen bg-[#F5F3EF] text-black flex flex-col font-sans">
       <Header currentStep={2} />
 
-      <main className="flex-1 max-w-full w-full mx-auto p-4 md:p-8 flex flex-col justify-center">
+      <main className="flex-1 max-w-full w-full mx-auto p-3 sm:p-4 md:p-8 flex flex-col justify-center min-w-0">
         
         {/* Responsive layout: Mobile stack (Right panel on top, Left panel on bottom), Desktop 2 columns */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-start">
           
           {/* Panel Analisis AI (Right panel in prompt design -> Shown FIRST on mobile, RIGHT column on desktop) */}
-          <div className="order-1 lg:order-2 lg:col-span-8 bg-white border-4 border-black p-6 md:p-8 shadow-[6px_6px_0px_#111] rounded-lg relative overflow-hidden">
+          <div className="order-1 lg:order-2 lg:col-span-8 bg-white border-4 border-black p-3 sm:p-6 md:p-8 shadow-[4px_4px_0px_#111] sm:shadow-[6px_6px_0px_#111] rounded-lg relative overflow-hidden min-w-0">
             
             {/* Subtle tinted top stripe */}
             <div className="absolute top-0 left-0 right-0 h-3 bg-[#3B6FE0]" />
@@ -121,10 +121,10 @@ export default function LoadingPage() {
 
             <div className="flex items-center justify-between mb-6 pt-2 relative z-10">
               <div>
-                <span className="inline-block bg-[#FFD23F] text-black border-2 border-black text-xs font-extrabold px-2.5 py-0.5 uppercase tracking-wider mb-2 shadow-[2px_2px_0px_#111]">
+                <span className="inline-block bg-[#FFD23F] text-black border-2 border-black text-[10px] sm:text-xs font-extrabold px-2 sm:px-2.5 py-0.5 uppercase tracking-wider mb-2 shadow-[2px_2px_0px_#111]">
                   AI Processing Engine
                 </span>
-                <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight flex items-center gap-2">
+                <h2 className="text-lg sm:text-2xl md:text-3xl font-black uppercase tracking-tight flex items-center gap-2 flex-wrap">
                   Analisis AI Berjalan
                   <span className="inline-flex gap-1 ml-1" aria-hidden>
                     <span className="w-1.5 h-1.5 rounded-full bg-black animate-loading-dot" />
@@ -156,7 +156,7 @@ export default function LoadingPage() {
             </p>
 
             {/* 4 Sequential Steps */}
-            <div className="space-y-6 relative z-10">
+            <div className="space-y-3 sm:space-y-6 relative z-10">
               {steps.map((step, idx) => {
                 const isDone = activeStep > idx;
                 const isActive = activeStep === idx;
@@ -165,9 +165,9 @@ export default function LoadingPage() {
                 return (
                   <div
                     key={idx}
-                    className={`relative z-10 flex items-start gap-4 p-4 border-2 transition-all duration-300 ${
+                    className={`relative z-10 flex items-start gap-2.5 sm:gap-4 p-2.5 sm:p-4 border-2 transition-all duration-300 min-w-0 ${
                       isActive
-                        ? "bg-[#3B6FE0]/10 border-black shadow-[4px_4px_0px_#111] translate-x-1 animate-loading-step-in"
+                        ? "bg-[#3B6FE0]/10 border-black shadow-[3px_3px_0px_#111] sm:shadow-[4px_4px_0px_#111] sm:translate-x-1 animate-loading-step-in"
                         : isDone
                         ? "bg-white border-black"
                         : "bg-gray-50 border-gray-300 opacity-60"
@@ -176,24 +176,24 @@ export default function LoadingPage() {
                     {/* Status Icon */}
                     <div className="shrink-0 mt-0.5">
                       {isDone ? (
-                        <div className="w-10 h-10 rounded-full bg-[#2ECC71] border-2 border-black flex items-center justify-center font-black text-black shadow-[2px_2px_0px_#111] animate-loading-step-in">
+                        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#2ECC71] border-2 border-black flex items-center justify-center font-black text-black shadow-[2px_2px_0px_#111] animate-loading-step-in text-sm">
                           ✓
                         </div>
                       ) : isActive ? (
-                        <div className="w-10 h-10 rounded-full bg-[#FFD23F] border-2 border-black flex items-center justify-center font-black text-black animate-spin shadow-[2px_2px_0px_#111]">
+                        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#FFD23F] border-2 border-black flex items-center justify-center font-black text-black animate-spin shadow-[2px_2px_0px_#111] text-sm">
                           ⚙
                         </div>
                       ) : (
-                        <div className="w-10 h-10 rounded-full bg-white border-2 border-gray-400 flex items-center justify-center text-gray-400 font-bold">
+                        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white border-2 border-gray-400 flex items-center justify-center text-gray-400 font-bold text-sm">
                           {idx + 1}
                         </div>
                       )}
                     </div>
 
                     {/* Step Title & Details */}
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between">
-                        <h3 className={`font-black text-base md:text-lg uppercase ${
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className={`font-black text-sm sm:text-base md:text-lg uppercase break-words ${
                           isActive ? "text-black" : isDone ? "text-gray-900" : "text-gray-500"
                         }`}>
                           {step.title}
@@ -245,11 +245,11 @@ export default function LoadingPage() {
           </div>
 
           {/* Panel Preview Skor ATS (Left panel in prompt -> Shown SECOND on mobile, LEFT column on desktop) */}
-          <div className="order-2 lg:order-1 lg:col-span-4 bg-white border-4 border-black p-6 shadow-[6px_6px_0px_#111] rounded-lg">
-            <span className="text-xs font-black uppercase text-gray-500 tracking-wider">
+          <div className="order-2 lg:order-1 lg:col-span-4 bg-white border-4 border-black p-3 sm:p-6 shadow-[4px_4px_0px_#111] sm:shadow-[6px_6px_0px_#111] rounded-lg min-w-0">
+            <span className="text-[10px] sm:text-xs font-black uppercase text-gray-500 tracking-wider">
               Preview Skor ATS
             </span>
-            <h2 className="text-xl font-black uppercase tracking-tight mb-4">
+            <h2 className="text-lg sm:text-xl font-black uppercase tracking-tight mb-4">
               Skor Kamu
             </h2>
 
