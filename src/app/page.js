@@ -27,7 +27,7 @@ function formatReviewError(err) {
     return {
       title: "Server analisis tidak bisa dihubungi",
       detail: message,
-      action: "Pastikan backend jalan (npm run server / npm run dev), lalu coba lagi.",
+      action: "Coba beberapa saat lagi atau refresh halaman, lalu ulangi proses.",
     };
   }
 
@@ -166,7 +166,7 @@ export default function Home() {
     router.push("/loading");
 
     try {
-      const res = await fetch("http://localhost:5000/api/review", {
+      const res = await fetch("/api/review", {
         method: "POST",
         body: formData,
       });

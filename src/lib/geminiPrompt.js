@@ -194,7 +194,7 @@ ${cvText}
     return JSON.parse(responseText);
   } catch (err) {
     console.error("[geminiPrompt] Gemini API call failed:", err.message);
-    // Re-throw sehingga caller (server.js) bisa handle dan kasih pesan error ke user.
+    // Re-throw sehingga caller (Route Handler) bisa handle dan kasih pesan error ke user.
     // TIDAK fallback diam-diam agar user tidak terima hasil palsu.
     throw new Error(err.message || 'Terjadi kesalahan saat menghubungi AI. Silakan coba lagi.');
   }
