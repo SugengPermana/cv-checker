@@ -4,13 +4,6 @@ import { GoogleGenAI } from '@google/genai';
 dotenv.config({ path: '.env.local' });
 dotenv.config();
 
-console.log(
-  'GEMINI KEY IN geminiPrompt:',
-  process.env.GEMINI_API_KEY
-    ? `LOADED (${process.env.GEMINI_API_KEY.slice(0, 8)}...)`
-    : 'NOT LOADED'
-);
-
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
 });
@@ -25,57 +18,62 @@ export async function analyzeCV(cvText) {
     const prompt = `Kamu adalah Senior HR Recruiter & Expert ATS Resume Reviewer.
 Tugasmu adalah menganalisis teks CV yang diberikan secara komprehensif, obyektif, dan akurat berdasarkan kriteria ATS (Applicant Tracking System).
 
-INSTRUKSI SANGAT PENTING:
-1. Analisis HANYA berdasarkan informasi yang ada di dalam teks CV.
-2. JANGAN mengarang/menambahkan informasi, pengalaman kerja, perusahaan, skill, sertifikasi, pendidikan, achievement, angka, atau metrics yang tidak ada di CV.
-3. Jika informasi tidak ditemukan, katakan bahwa informasi tersebut tidak ditemukan.
-4. Pada bagian 'suggestions', field 'original' HARUS merupakan kutipan teks yang benar-benar ada di dalam CV.
-5. 'suggested' harus berupa perbaikan yang realistis tanpa menambahkan pencapaian palsu. Jika butuh metrik, gunakan placeholder seperti "[angka]".
-6. Evaluasi CV dengan ketat. CV buruk harus mendapat skor rendah, CV bagus mendapat skor tinggi (skala 0-100). Jangan berikan skor tinggi hanya karena output harus lengkap.
-7. Setiap kategori harus dinilai secara independen berdasarkan kriteria yang sesuai.
-8. Bagian 'findings' hanya dibuat jika memang ada temuan yang relevan. Jika tidak ada masalah, array 'suggestions' bisa dikosongkan.
-9. Semua penjelasan dan saran harus dalam Bahasa Indonesia, namun teks 'original' harus mempertahankan bahasa asli CV.
+INSTRUKSI SANGAT PENTING — BACA DAN IKUTI SEMUA:
+1. Analisis HANYA berdasarkan informasi yang benar-benar ada di dalam teks CV.
+2. JANGAN mengarang/menambahkan informasi, pengalaman, perusahaan, skill, sertifikasi, pendidikan, achievement, angka, atau metrics yang tidak ada di CV.
+3. Jika informasi tidak ditemukan, nyatakan dengan jelas bahwa informasi tersebut tidak tersedia.
+4. Pada bagian 'suggestions', field 'original' HARUS merupakan kutipan kalimat/frasa yang benar-benar ada di CV.
+5. 'suggested' harus perbaikan realistis tanpa menambahkan pencapaian palsu. Jika butuh metrik, gunakan placeholder seperti "[angka]" atau "[persentase]".
+6. Evaluasi CV secara KETAT dan JUJUR:
+   - Jika suatu aspek sudah bagus, berikan skor 85–100 dan status 'success'.
+   - Jika ada masalah minor, berikan skor 60–84 dan status 'warning'.
+   - Jika ada masalah serius, berikan skor di bawah 60 dan status 'error'.
+   - JANGAN meratakan skor semua kategori pada angka yang sama. Setiap kategori dinilai INDEPENDEN.
+7. KONSISTENSI status dengan findings wajib dijaga:
+   - Jika status 'success': findings HARUS berisi item-item dengan status 'success' dan suggestions KOSONG atau berisi pujian.
+   - Jika status 'warning' atau 'error': findings HARUS berisi item-item dengan masalah konkret dan suggestions berisi saran perbaikan.
+   - JANGAN ada finding bermasalah tapi status kategori 'success', dan sebaliknya.
+8. Untuk setiap finding dengan status 'success' (tidak ada masalah), gunakan description yang mengapresiasi, contoh: "CV kamu menonjol dan ditulis dengan baik pada aspek ini. Tidak ada perbaikan mendesak." dan biarkan suggestions kosong [].
+9. Semua penjelasan, banner_text, dan reason harus dalam Bahasa Indonesia. Teks 'original' mempertahankan bahasa asli CV.
 
-KATEGORI EVALUASI:
-- penulisan: Ejaan, tata bahasa, penggunaan kata kerja aktif, dan pencapaian terukur.
-- format: Konsistensi penanggalan, bullet points, dan panjang CV.
-- konten: Kelengkapan data diri, kontak, ringkasan profil, dan deskripsi pekerjaan.
-- skill: Kehadiran dan relevansi hard skill serta soft skill.
-- gaya_bahasa: Penggunaan nada profesional, menghindari buzzword/kata klise.
+KATEGORI EVALUASI (nilai masing-masing secara independen):
+- penulisan: Ejaan, tata bahasa, kata kerja aktif, pencapaian terukur dengan metrik.
+- format: Konsistensi tanggal (Jan 2023 vs 01/2023), bullet points, panjang CV (1-2 halaman ideal).
+- konten: Kelengkapan data diri (nama, email, HP, LinkedIn), ringkasan profil/objective, deskripsi pekerjaan.
+- skill: Kehadiran, relevansi, dan keberagaman hard skill serta soft skill.
+- gaya_bahasa: Nada profesional, menghindari buzzword/kata klise, konsistensi bahasa (Indonesia/Inggris).
 
-FORMAT OUTPUT HARUS BERUPA JSON STRICT dengan struktur berikut (Gunakan tipe data yang sesuai, skor 0-100 berupa integer):
+FORMAT OUTPUT: JSON STRICT, skor 0-100 (integer).
 {
-  "overall_score": [integer],
-  "ats_score": [integer],
-  "summary": "[string penjelasan ringkas]",
+  "overall_score": [integer, rata-rata tertimbang 5 kategori],
+  "ats_score": [integer, seberapa ramah CV ini untuk sistem ATS/parsing otomatis],
+  "summary": "[string: ringkasan evaluasi menyeluruh berdasarkan CV ini]",
   "categories": {
     "penulisan": {
       "title": "Penulisan",
       "score": [integer],
-      "status": "[string: 'success' atau 'warning' atau 'error']",
-      "banner_text": "[string]",
+      "status": "[success|warning|error]",
+      "banner_text": "[string: kalimat ringkasan kategori ini]",
       "stats": [
-        { "label": "[string]", "value": "[string]", "type": "[string: 'success'|'warning'|'error']" }
+        { "label": "[string]", "value": "[string]", "type": "[success|warning|error]" }
       ],
       "findings": [
         {
-          "id": "[string unik, misal: penulisan-1]",
+          "id": "penulisan-1",
           "title": "[string]",
           "description": "[string]",
-          "status": "[string: 'success'|'warning'|'error']",
-          "countText": "[string]",
+          "status": "[success|warning|error]",
+          "countText": "[string, misal: '2 saran' atau 'Lolos']",
           "suggestions": [
-            { "original": "[kutipan asli]", "suggested": "[saran perbaikan]", "reason": "[alasan]" }
+            { "original": "[kutipan teks dari CV]", "suggested": "[perbaikan]", "reason": "[alasan perbaikan]" }
           ]
         }
       ]
     },
-    "format": { /* struktur sama seperti di atas */ },
-    "konten": { /* struktur sama seperti di atas */ },
-    "skill": { /* struktur sama seperti di atas */ },
-    "gaya_bahasa": {
-      /* struktur sama seperti di atas, boleh tambah field "tags": ["[string]"] di dalam item findings */
-    }
+    "format": { "title": "Format", "score": [integer], "status": "[success|warning|error]", "banner_text": "[string]", "stats": [...], "findings": [...] },
+    "konten": { "title": "Konten", "score": [integer], "status": "[success|warning|error]", "banner_text": "[string]", "stats": [...], "findings": [...] },
+    "skill": { "title": "Skill", "score": [integer], "status": "[success|warning|error]", "banner_text": "[string]", "stats": [...], "findings": [...] },
+    "gaya_bahasa": { "title": "Gaya Bahasa", "score": [integer], "status": "[success|warning|error]", "banner_text": "[string]", "stats": [...], "findings": [ { ..., "tags": ["#ToneLabel"] } ] }
   }
 }
 
@@ -96,8 +94,10 @@ ${cvText}
     const responseText = result.text.trim();
     return JSON.parse(responseText);
   } catch (err) {
-    console.warn("Gemini AI API call failed or key error, using structured fallback:", err.message);
-    return generateFallbackData(cvText);
+    console.error("[geminiPrompt] Gemini API call failed:", err.message);
+    // Re-throw sehingga caller (server.js) bisa handle dan kasih pesan error ke user.
+    // TIDAK fallback diam-diam agar user tidak terima hasil palsu.
+    throw new Error(err.message || 'Terjadi kesalahan saat menghubungi AI. Silakan coba lagi.');
   }
 }
 

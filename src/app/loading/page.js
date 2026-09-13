@@ -84,7 +84,7 @@ export default function LoadingPage() {
     <div className="min-h-screen bg-[#F5F3EF] text-black flex flex-col font-sans">
       <Header currentStep={2} />
 
-      <main className="flex-1 max-w-6xl w-full mx-auto p-4 md:p-8 flex flex-col justify-center">
+      <main className="flex-1 max-w-full w-full mx-auto p-4 md:p-8 flex flex-col justify-center">
         
         {/* Responsive layout: Mobile stack (Right panel on top, Left panel on bottom), Desktop 2 columns */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
@@ -171,12 +171,12 @@ export default function LoadingPage() {
                       {isActive && (
                         <p className="text-xs font-bold text-[#3B6FE0] mt-1 flex items-center gap-2">
                           <span className="inline-block w-2 h-2 rounded-full bg-[#3B6FE0] animate-ping" />
-                          Sedang mengevaluasi data dengan algoritma ATS...
+                          Sedang mengevaluasi CV dengan algoritma ATS...
                         </p>
                       )}
                       {isDone && (
                         <p className="text-xs font-bold text-emerald-700 mt-0.5">
-                          Selesai diproses
+                          CV Berhasil diproses
                         </p>
                       )}
                     </div>
@@ -186,8 +186,20 @@ export default function LoadingPage() {
             </div>
 
             {error && (
-              <div className="mt-6 border-2 border-black bg-rose-200 p-4 font-bold text-rose-800 shadow-[4px_4px_0px_#111]">
-                {error}
+              <div className="mt-6 border-4 border-black bg-rose-200 p-5 shadow-[4px_4px_0px_#111]">
+                <div className="flex items-start gap-3 mb-4">
+                  <span className="text-2xl shrink-0">⚠️</span>
+                  <div>
+                    <p className="font-black text-rose-900 text-sm uppercase tracking-tight mb-1">Gagal Memproses CV</p>
+                    <p className="font-bold text-rose-800 text-xs leading-relaxed">{error}</p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => router.push('/')}
+                  className="w-full border-3 border-black bg-black text-white font-black text-sm uppercase py-2.5 shadow-[3px_3px_0px_#333] hover:bg-gray-800 active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#333] transition-all"
+                >
+                  ↺ Upload Ulang CV
+                </button>
               </div>
             )}
           </div>

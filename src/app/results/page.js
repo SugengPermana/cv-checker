@@ -125,21 +125,21 @@ export default function ResultsPage() {
     <div className="min-h-screen bg-[#F5F3EF] text-black font-sans pb-16">
       <Header currentStep={3} />
 
-      <main className="max-w-6xl mx-auto px-4 pt-6 md:pt-10">
+      <main className="max-w-full px-4 pt-6 md:pt-10">
         
         {/* Top Header Banner */}
         <div className="bg-white border-4 border-black p-4 sm:p-6 mb-8 shadow-[6px_6px_0px_#111] flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="bg-[#2ECC71] border-2 border-black font-black text-xs px-2 py-0.5 uppercase shadow-[2px_2px_0px_#111]">
-                Selesai Diproses
+                Berhasil Diproses
               </span>
               <span className="text-xs font-bold text-gray-600">
                 Laporan Hasil Analisis AI
               </span>
             </div>
             <h1 className="text-2xl sm:text-4xl font-black uppercase tracking-tight">
-              Laporan Kualitas ATS CV
+              Laporan Kualitas CV ATS
             </h1>
           </div>
 
@@ -184,7 +184,7 @@ export default function ResultsPage() {
               </div>
 
               {/* Summary Overview */}
-              <p className="text-xs font-bold leading-relaxed text-gray-800 border-t-2 border-black pt-4">
+              <p className="text-xs lg:text-sm font-semibold leading-relaxed text-gray-800 border-t-2 border-black pt-4">
                 {data.summary || "CV kamu sudah sangat baik dengan struktur rapi. Ada beberapa penyesuaian kata kunci dan tata bahasa untuk hasil optimal."}
               </p>
             </div>
@@ -249,17 +249,20 @@ export default function ResultsPage() {
                         {cfg.icon}
                       </div>
                       <div>
+                        {/* Title setiap kategori */}
                         <div className="flex items-center gap-2">
                           <h2 className="text-xl font-black uppercase tracking-tight">
                             {catData.title}
                           </h2>
+                          {/* Skor setiap kategori */}
                           <span className={`text-xs font-black px-2 py-0.5 border border-black ${
                             catData.status === 'success' ? 'bg-[#2ECC71] text-black' : 'bg-[#FFD23F] text-black'
                           }`}>
                             Skor: {catData.score}
                           </span>
                         </div>
-                        <p className="text-xs font-medium text-gray-600 mt-0.5 line-clamp-1">
+                        {/* Deskripsi singkat setiap kategori */}
+                        <p className="text-xs lg:text-sm font-medium text-gray-600 mt-0.5 line-clamp-1">
                           {cfg.desc}
                         </p>
                       </div>
@@ -283,7 +286,7 @@ export default function ResultsPage() {
                             <span className="bg-black text-white font-black text-[10px] uppercase px-2 py-0.5 border border-black tracking-wider">
                               Ringkasan Kategori
                             </span>
-                            <h3 className={`text-lg md:text-xl font-black uppercase mt-2 tracking-tight ${cfg.textColor}`}>
+                            <h3 className={`text-xs md:text-sm lg:text-lg font-semibold uppercase mt-2 tracking-tight ${cfg.textColor}`}>
                               {catData.banner_text}
                             </h3>
                           </div>
@@ -295,10 +298,12 @@ export default function ResultsPage() {
                                 key={sIdx}
                                 className="bg-white border-2 border-black p-2.5 min-w-[100px] shadow-[2px_2px_0px_#111]"
                               >
+                                {/* label */}
                                 <div className="text-[10px] font-black uppercase text-gray-600">
                                   {stat.label}
                                 </div>
-                                <div className={`text-sm font-black uppercase mt-0.5 ${
+                                {/* value */}
+                                <div className={`text-sm lg:text-md text-semibold font-black uppercase mt-0.5 ${
                                   stat.type === 'success' ? 'text-emerald-700' : 'text-amber-700'
                                 }`}>
                                   {stat.value}
@@ -312,9 +317,9 @@ export default function ResultsPage() {
                       {/* 2. Finding Cards List */}
                       <div className="space-y-5">
                         {catData.findings && catData.findings.map((finding) => {
-                          const isWarning = finding.status === "warning";
-                          const isUnlocked = unlockedFindings[finding.id];
                           const suggestions = finding.suggestions || [];
+                          const hasIssues = suggestions.length > 0; // If there are suggestions, it means there are issues (!)
+                          const isUnlocked = unlockedFindings[finding.id];
                           const visibleSuggestions = isUnlocked ? suggestions : suggestions.slice(0, 2);
                           const hasGating = suggestions.length > 2 && !isUnlocked;
 
@@ -322,28 +327,30 @@ export default function ResultsPage() {
                             <div
                               key={finding.id}
                               className={`border-3 border-black p-5 shadow-[4px_4px_0px_#111] bg-white relative ${
-                                isWarning ? "border-l-8 border-l-[#F97316]" : "border-l-8 border-l-[#2ECC71]"
+                                hasIssues ? "border-l-8 border-l-[#F97316]" : "border-l-8 border-l-[#2ECC71]"
                               }`}
                             >
-                              {/* Header Finding */}
+                              {/* Header penemuan tanda seru */}
                               <div className="flex items-start justify-between gap-3 mb-3">
                                 <div className="flex items-start gap-3">
                                   <div className={`w-7 h-7 rounded-full border-2 border-black flex items-center justify-center font-black text-xs shrink-0 mt-0.5 shadow-[1px_1px_0px_#111] ${
-                                    isWarning ? "bg-[#FFD23F] text-black" : "bg-[#2ECC71] text-black"
+                                    hasIssues ? "bg-[#FFD23F] text-black" : "bg-[#2ECC71] text-black"
                                   }`}>
-                                    {isWarning ? "!" : "✓"}
+                                    {hasIssues ? "!" : "✓"}
                                   </div>
+                                  {/* title finding */}
                                   <div>
-                                    <h4 className="font-black text-base uppercase tracking-tight">
+                                    <h4 className="font-black text-base lg:text-lg uppercase tracking-tight">
                                       {finding.title}
                                     </h4>
-                                    <p className="text-xs font-semibold text-gray-700 mt-0.5">
+                                    {/* description finding */}
+                                    <p className="text-xs md:text-sm lg:text-md font-semibold text-gray-700 mt-0.5">
                                       {finding.description}
                                     </p>
                                   </div>
                                 </div>
 
-                                <span className="text-xs font-black uppercase px-2.5 py-1 bg-[#F5F3EF] border-2 border-black shadow-[1px_1px_0px_#111] shrink-0">
+                                <span className="text-xs md:text-sm lg:text-md font-black uppercase px-2.5 py-1 bg-[#F5F3EF] border-2 border-black shadow-[1px_1px_0px_#111] shrink-0">
                                   {finding.countText}
                                 </span>
                               </div>
@@ -370,16 +377,22 @@ export default function ResultsPage() {
                                       key={sIdx}
                                       className="bg-[#F5F3EF] border-2 border-black p-3.5 shadow-[2px_2px_0px_#111] space-y-2"
                                     >
-                                      <div className="text-xs font-mono bg-white border border-black p-2">
-                                        <span className="line-through text-rose-600 font-bold mr-2">
-                                          "{sug.original}"
-                                        </span>
-                                        <span className="text-emerald-700 font-extrabold">
-                                          → "{sug.suggested}"
-                                        </span>
+                                      {/* Blok Sebelum (Salah) */}
+                                      <div className="border-2 border-rose-400 bg-rose-50 p-2.5">
+                                        <span className="text-xs md:text-sm lg:text-md font-black uppercase text-rose-600 tracking-wider block mb-1">✗ Text Cv Asli</span>
+                                        <p className="text-xs md:text-sm lg:text-md font-sans text-rose-800 line-through leading-relaxed">
+                                          {sug.original}
+                                        </p>
                                       </div>
-                                      <p className="text-xs font-extrabold text-gray-800 flex items-center gap-1.5">
-                                        <span className="text-[#3B6FE0] font-black">→</span>
+                                      {/* Blok Sesudah (Benar) */}
+                                      <div className="border-2 border-emerald-400 bg-emerald-50 p-2.5">
+                                        <span className="text-xs md:text-sm lg:text-md font-black uppercase text-emerald-700 tracking-wider block mb-1">✓ Saran Perbaikan</span>
+                                        <p className="text-xs md:text-sm lg:text-md font-sans text-emerald-900 font-bold leading-relaxed">
+                                          {sug.suggested}
+                                        </p>
+                                      </div>
+                                      <p className="text-xs md:text-sm lg:text-md font-extrabold text-gray-800 flex items-start gap-1.5 pt-0.5">
+                                        <span className="text-[#3B6FE0] font-black shrink-0">→</span>
                                         {sug.reason}
                                       </p>
                                     </div>
@@ -401,9 +414,9 @@ export default function ResultsPage() {
                                       <div className="absolute inset-0 flex items-center justify-center">
                                         <button
                                           onClick={() => handleUnlock(finding.id)}
-                                          className="border-3 border-black bg-[#FFD23F] hover:bg-[#ffe066] font-black text-xs uppercase px-5 py-2.5 shadow-[4px_4px_0px_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[2px_2px_0px_#111] transition-transform"
+                                          className="border-3 border-black bg-[#FFD23F] hover:bg-[#ffe066] font-black text-xs md:text-sm lg:text-md uppercase px-5 py-2.5 shadow-[4px_4px_0px_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[2px_2px_0px_#111] transition-transform"
                                         >
-                                          🔓 Lihat Selengkapnya ({suggestions.length - 2} Saran Lagi)
+                                          Lihat Selengkapnya ({suggestions.length - 2} Saran Lagi)
                                         </button>
                                       </div>
                                     </div>
@@ -411,13 +424,13 @@ export default function ResultsPage() {
                                 </div>
                               ) : (
                                 <div className="mt-3 bg-emerald-50 border-2 border-black p-3 text-xs font-bold text-emerald-900 shadow-[1px_1px_0px_#111]">
-                                  CV kamu menonjol dan ditulis dengan baik pada sub-topik ini. Tidak ada perbaikan mendesak.
+                                  CV kamu sudah sangat bagus pada sub-topik ini. Tidak ada perbaikan.
                                 </div>
                               )}
 
                               {/* 5. Feedback Actions (Thumbs Up / Down) */}
                               <div className="flex items-center justify-end gap-2 mt-4 pt-3 border-t border-black">
-                                <span className="text-[10px] font-extrabold uppercase text-gray-500 mr-1">
+                                <span className="text-[10px] font-bold uppercase text-gray-500 mr-1">
                                   Apakah saran ini membantu?
                                 </span>
                                 <button
