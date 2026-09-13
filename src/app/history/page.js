@@ -99,7 +99,7 @@ export default function HistoryPage() {
       <Header currentStep={1} />
 
       <main className="w-full lg:max-w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 flex-1 min-w-0">
-        <div className="mb-5 sm:mb-6">z
+        <div className="mb-5 sm:mb-6">
           <UserBar />
         </div>
 
