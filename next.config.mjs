@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  serverExternalPackages: ["pdf-parse", "mammoth", "@napi-rs/canvas"],
+  serverExternalPackages: ["unpdf", "mammoth"],
 };
 
 export default nextConfig;
