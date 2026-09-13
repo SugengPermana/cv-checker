@@ -16,66 +16,165 @@ export async function analyzeCV(cvText) {
 
   try {
     const prompt = `Kamu adalah Senior HR Recruiter & Expert ATS Resume Reviewer.
-Tugasmu adalah menganalisis teks CV yang diberikan secara komprehensif, obyektif, dan akurat berdasarkan kriteria ATS (Applicant Tracking System).
+Tugasmu adalah menganalisis teks CV dan MENGISI WADAH JSON yang sudah ditentukan. Kamu TIDAK boleh mengubah struktur, menambah finding baru, menghapus finding, atau mengganti id/title finding.
 
 INSTRUKSI SANGAT PENTING — BACA DAN IKUTI SEMUA:
 1. Analisis HANYA berdasarkan informasi yang benar-benar ada di dalam teks CV.
 2. JANGAN mengarang/menambahkan informasi, pengalaman, perusahaan, skill, sertifikasi, pendidikan, achievement, angka, atau metrics yang tidak ada di CV.
-3. Jika informasi tidak ditemukan, nyatakan dengan jelas bahwa informasi tersebut tidak tersedia.
-4. Pada bagian 'suggestions', field 'original' HARUS merupakan kutipan kalimat/frasa yang benar-benar ada di CV.
-5. 'suggested' harus perbaikan realistis tanpa menambahkan pencapaian palsu. Jika butuh metrik, gunakan placeholder seperti "[angka]" atau "[persentase]".
-6. Evaluasi CV secara KETAT dan JUJUR:
-   - Jika suatu aspek sudah bagus, berikan skor 85–100 dan status 'success'.
-   - Jika ada masalah minor, berikan skor 60–84 dan status 'warning'.
-   - Jika ada masalah serius, berikan skor di bawah 60 dan status 'error'.
-   - JANGAN meratakan skor semua kategori pada angka yang sama. Setiap kategori dinilai INDEPENDEN.
-7. KONSISTENSI status dengan findings wajib dijaga:
-   - Jika status 'success': findings HARUS berisi item-item dengan status 'success' dan suggestions KOSONG atau berisi pujian.
-   - Jika status 'warning' atau 'error': findings HARUS berisi item-item dengan masalah konkret dan suggestions berisi saran perbaikan.
-   - JANGAN ada finding bermasalah tapi status kategori 'success', dan sebaliknya.
-8. Untuk setiap finding dengan status 'success' (tidak ada masalah), gunakan description yang mengapresiasi, contoh: "CV kamu menonjol dan ditulis dengan baik pada aspek ini. Tidak ada perbaikan mendesak." dan biarkan suggestions kosong [].
-9. Semua penjelasan, banner_text, dan reason harus dalam Bahasa Indonesia. Teks 'original' mempertahankan bahasa asli CV.
+3. Pada 'suggestions', field 'original' HARUS kutipan kalimat/frasa yang benar-benar ada di CV.
+4. 'suggested' harus perbaikan realistis tanpa pencapaian palsu. Jika butuh metrik, gunakan placeholder seperti "[angka]" atau "[persentase]".
+5. Evaluasi KETAT dan JUJUR per finding (independen):
+   - Bagus: skor kategori 85–100, status 'success'.
+   - Masalah minor: skor 60–84, status 'warning'.
+   - Masalah serius: skor di bawah 60, status 'error'.
+6. ATURAN LOLOS vs SARAN (wajib):
+   - Jika finding LOLOS: status "success", countText "Lolos", suggestions HARUS [].
+   - Jika finding ADA MASALAH: status "warning" atau "error", countText seperti "1 saran" / "3 saran", suggestions berisi 1–5 item.
+   - Status kategori mengikuti findings: semua finding success → status kategori "success"; ada warning/error → status kategori ikut yang terburuk.
+7. Semua banner_text, description, reason dalam Bahasa Indonesia. Teks 'original' pertahankan bahasa asli CV.
+8. WAJIB isi PERSIS wadah di bawah. JANGAN ubah id, title finding, label stats, atau urutan. Hanya isi score/status/banner_text/value stats/description/countText/suggestions/tags.
 
-KATEGORI EVALUASI (nilai masing-masing secara independen):
-- penulisan: Ejaan, tata bahasa, kata kerja aktif, pencapaian terukur dengan metrik.
-- format: Konsistensi tanggal (Jan 2023 vs 01/2023), bullet points, panjang CV (1-2 halaman ideal).
-- konten: Kelengkapan data diri (nama, email, HP, LinkedIn), ringkasan profil/objective, deskripsi pekerjaan.
-- skill: Kehadiran, relevansi, dan keberagaman hard skill serta soft skill.
-- gaya_bahasa: Nada profesional, menghindari buzzword/kata klise, konsistensi bahasa (Indonesia/Inggris).
-
-FORMAT OUTPUT: JSON STRICT, skor 0-100 (integer).
+WADAH OUTPUT WAJIB (JSON STRICT, skor integer 0–100):
 {
-  "overall_score": [integer, rata-rata tertimbang 5 kategori],
-  "ats_score": [integer, seberapa ramah CV ini untuk sistem ATS/parsing otomatis],
-  "summary": "[string: ringkasan evaluasi menyeluruh berdasarkan CV ini]",
+  "overall_score": [integer],
+  "ats_score": [integer],
+  "summary": "[ringkasan evaluasi menyeluruh]",
   "categories": {
     "penulisan": {
       "title": "Penulisan",
       "score": [integer],
       "status": "[success|warning|error]",
-      "banner_text": "[string: kalimat ringkasan kategori ini]",
+      "banner_text": "[ringkasan kategori]",
       "stats": [
-        { "label": "[string]", "value": "[string]", "type": "[success|warning|error]" }
+        { "label": "Saran Perbaikan", "value": "[contoh: '0' atau '3']", "type": "[success|warning|error]" },
+        { "label": "Tata Bahasa", "value": "[contoh: 'Lolos' atau '2 Catatan']", "type": "[success|warning|error]" },
+        { "label": "Kesesuaian Job", "value": "[contoh: '85%']", "type": "[success|warning|error]" }
       ],
       "findings": [
         {
           "id": "penulisan-1",
-          "title": "[string]",
-          "description": "[string]",
+          "title": "Pencapaian Terukur",
+          "description": "[cek apakah bullet pengalaman punya angka/metrik kuantitatif]",
           "status": "[success|warning|error]",
-          "countText": "[string, misal: '2 saran' atau 'Lolos']",
-          "suggestions": [
-            { "original": "[kutipan teks dari CV]", "suggested": "[perbaikan]", "reason": "[alasan perbaikan]" }
-          ]
+          "countText": "[Lolos atau N saran]",
+          "suggestions": []
+        },
+        {
+          "id": "penulisan-2",
+          "title": "Ejaan & Tata Bahasa",
+          "description": "[cek ejaan, tenses, frasa profesional]",
+          "status": "[success|warning|error]",
+          "countText": "[Lolos atau N saran]",
+          "suggestions": []
         }
       ]
     },
-    "format": { "title": "Format", "score": [integer], "status": "[success|warning|error]", "banner_text": "[string]", "stats": [...], "findings": [...] },
-    "konten": { "title": "Konten", "score": [integer], "status": "[success|warning|error]", "banner_text": "[string]", "stats": [...], "findings": [...] },
-    "skill": { "title": "Skill", "score": [integer], "status": "[success|warning|error]", "banner_text": "[string]", "stats": [...], "findings": [...] },
-    "gaya_bahasa": { "title": "Gaya Bahasa", "score": [integer], "status": "[success|warning|error]", "banner_text": "[string]", "stats": [...], "findings": [ { ..., "tags": ["#ToneLabel"] } ] }
+    "format": {
+      "title": "Format",
+      "score": [integer],
+      "status": "[success|warning|error]",
+      "banner_text": "[ringkasan kategori]",
+      "stats": [
+        { "label": "Status Format", "value": "[LOLOS atau perlu perbaikan]", "type": "[success|warning|error]" },
+        { "label": "Panjang CV", "value": "[estimasi halaman, misal '1 Halaman']", "type": "[success|warning|error]" },
+        { "label": "Penulisan Tanggal", "value": "[Konsisten atau Tidak Konsisten]", "type": "[success|warning|error]" }
+      ],
+      "findings": [
+        {
+          "id": "format-1",
+          "title": "Penulisan Tanggal & Bullet Points",
+          "description": "[cek konsistensi tanggal dan bullet points ramah ATS]",
+          "status": "[success|warning|error]",
+          "countText": "[Lolos atau N saran]",
+          "suggestions": []
+        },
+        {
+          "id": "format-2",
+          "title": "Panjang CV",
+          "description": "[cek apakah panjang CV ideal 1–2 halaman]",
+          "status": "[success|warning|error]",
+          "countText": "[Lolos atau N saran]",
+          "suggestions": []
+        }
+      ]
+    },
+    "konten": {
+      "title": "Konten",
+      "score": [integer],
+      "status": "[success|warning|error]",
+      "banner_text": "[ringkasan kategori]",
+      "stats": [
+        { "label": "Data Kontak", "value": "[Lengkap atau Kurang]", "type": "[success|warning|error]" },
+        { "label": "Target Posisi", "value": "[Lolos atau N Saran]", "type": "[success|warning|error]" },
+        { "label": "Tautan LinkedIn", "value": "[LOLOS atau Tidak Ada]", "type": "[success|warning|error]" }
+      ],
+      "findings": [
+        {
+          "id": "konten-1",
+          "title": "Data Diri & Identitas Kontak",
+          "description": "[cek nama, HP, email, LinkedIn]",
+          "status": "[success|warning|error]",
+          "countText": "[Lolos atau N saran]",
+          "suggestions": []
+        },
+        {
+          "id": "konten-2",
+          "title": "Ringkasan Profil (Executive Summary)",
+          "description": "[cek ringkasan profil/objective di bagian atas CV]",
+          "status": "[success|warning|error]",
+          "countText": "[Lolos atau N saran]",
+          "suggestions": []
+        }
+      ]
+    },
+    "skill": {
+      "title": "Skill",
+      "score": [integer],
+      "status": "[success|warning|error]",
+      "banner_text": "[ringkasan kategori]",
+      "stats": [
+        { "label": "Hard Skills", "value": "[N Terdeteksi]", "type": "[success|warning|error]" },
+        { "label": "Soft Skills", "value": "[N Terdeteksi]", "type": "[success|warning|error]" },
+        { "label": "Relevansi", "value": "[Sangat Tinggi|Sedang|Rendah]", "type": "[success|warning|error]" }
+      ],
+      "findings": [
+        {
+          "id": "skill-1",
+          "title": "Keahlian Utama & Tools",
+          "description": "[cek hard skill, soft skill, dan relevansi tools]",
+          "status": "[success|warning|error]",
+          "countText": "[Lolos atau N saran]",
+          "suggestions": []
+        }
+      ]
+    },
+    "gaya_bahasa": {
+      "title": "Gaya Bahasa",
+      "score": [integer],
+      "status": "[success|warning|error]",
+      "banner_text": "[ringkasan kategori]",
+      "stats": [
+        { "label": "Kata Klise", "value": "[N Ditemukan atau Tidak Ada]", "type": "[success|warning|error]" },
+        { "label": "Tone Terdeteksi", "value": "[label tone, misal Professional]", "type": "[success|warning|error]" },
+        { "label": "Saran Aksi", "value": "[Lolos atau Revisi Kata]", "type": "[success|warning|error]" }
+      ],
+      "findings": [
+        {
+          "id": "gaya-1",
+          "title": "Kata-Kata Klise & Istilah Umum",
+          "description": "[cek buzzword/klise seperti passion, hard working, team player, multitasking]",
+          "status": "[success|warning|error]",
+          "tags": ["#Tone1", "#Tone2", "#Tone3"],
+          "countText": "[Lolos atau N saran]",
+          "suggestions": []
+        }
+      ]
+    }
   }
 }
+
+FORMAT SETIAP suggestion (jika ada masalah):
+{ "original": "[kutipan dari CV]", "suggested": "[perbaikan]", "reason": "[alasan]" }
 
 Teks CV:
 """
