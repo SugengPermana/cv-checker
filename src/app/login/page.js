@@ -36,15 +36,22 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen bg-[#F5F3EF] font-sans flex flex-col items-center justify-center px-3 sm:px-4 py-8 sm:py-10">
       <div className="w-full max-w-md min-w-0">
-        <div className="text-center mb-5 sm:mb-6">
-          <Link href="/" className="inline-block bg-[#FFD23F] border-3 border-black px-3 py-1 font-black text-xl tracking-tight shadow-[3px_3px_0px_#111] mb-4">
-            CV<span className="text-[#EF4444]">.</span>AI
+        <div className="text-left">
+        <Link
+            href="/"
+            className="inline-block bg-[#FFD23F] border-3 border-black px-3 py-1 font-black text-sm sm:text-base tracking-tight shadow-[3px_3px_0px_#111] mb-4 hover:bg-[#ffe066]"
+          >
+            <span aria-hidden>←</span> Kembali
           </Link>
-          <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight">Login</h1>
-          <p className="text-xs sm:text-sm font-bold text-gray-600 mt-1 px-1">
-            Masuk untuk akses history review CV kamu.
+          </div>
+          <div className="text-center">
+          <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight">
+            Login
+          </h1>
+          <p className="text-xs sm:text-sm font-bold text-gray-600 mt-1 px-1 mb-4">
+            Masuk akun untuk mereview history CV kamu
           </p>
-        </div>
+          </div>
 
         <form
           onSubmit={handleSubmit}

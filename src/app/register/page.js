@@ -43,7 +43,9 @@ export default function RegisterPage() {
       if (data?.session) {
         router.push("/");
       } else {
-        setSuccess("Akun berhasil dibuat. Cek email untuk konfirmasi, lalu login.");
+        setSuccess(
+          "Akun berhasil dibuat. Cek email untuk konfirmasi, lalu login.",
+        );
       }
     } catch (err) {
       setError(err.message || "Gagal mendaftar. Coba lagi.");
@@ -55,22 +57,32 @@ export default function RegisterPage() {
   return (
     <div className="min-h-screen bg-[#F5F3EF] font-sans flex flex-col items-center justify-center px-3 sm:px-4 py-8 sm:py-10">
       <div className="w-full max-w-md min-w-0">
-        <div className="text-center mb-5 sm:mb-6">
-          <Link href="/" className="inline-block bg-[#FFD23F] border-3 border-black px-3 py-1 font-black text-xl tracking-tight shadow-[3px_3px_0px_#111] mb-4">
-            CV<span className="text-[#EF4444]">.</span>AI
+        <div className="text-left">
+        <Link
+            href="/"
+            className="inline-block bg-[#FFD23F] border-3 border-black px-3 py-1 font-black text-sm sm:text-base tracking-tight shadow-[3px_3px_0px_#111] mb-4 hover:bg-[#ffe066]"
+          >
+            <span aria-hidden>←</span> Kembali
           </Link>
-          <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight">Daftar</h1>
-          <p className="text-xs sm:text-sm font-bold text-gray-600 mt-1 px-1">
-            Buat akun untuk menyimpan history review CV.
+          </div>
+          <div className="text-center">
+          <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight">
+            Daftar
+          </h1>
+          <p className="text-xs sm:text-sm font-bold text-gray-600 mt-1 px-1 mb-4">
+            Buat akun untuk menyimpan history CV Kamu.
           </p>
-        </div>
+          </div>
 
         <form
           onSubmit={handleSubmit}
           className="bg-white border-4 border-black p-4 sm:p-8 shadow-[4px_4px_0px_#111] sm:shadow-[6px_6px_0px_#111] space-y-4"
         >
           <div>
-            <label htmlFor="name" className="block text-xs font-black uppercase mb-1.5">
+            <label
+              htmlFor="name"
+              className="block text-xs font-black uppercase mb-1.5"
+            >
               Nama
             </label>
             <input
@@ -86,7 +98,10 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label htmlFor="email" className="block text-xs font-black uppercase mb-1.5">
+            <label
+              htmlFor="email"
+              className="block text-xs font-black uppercase mb-1.5"
+            >
               Email
             </label>
             <input
@@ -102,7 +117,10 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label htmlFor="password" className="block text-xs font-black uppercase mb-1.5">
+            <label
+              htmlFor="password"
+              className="block text-xs font-black uppercase mb-1.5"
+            >
               Password
             </label>
             <input
@@ -140,7 +158,10 @@ export default function RegisterPage() {
 
         <p className="text-center text-sm font-bold text-gray-700 mt-5">
           Sudah punya akun?{" "}
-          <Link href="/login" className="text-[#3B6FE0] underline underline-offset-2">
+          <Link
+            href="/login"
+            className="text-[#3B6FE0] underline underline-offset-2"
+          >
             Login di sini
           </Link>
         </p>

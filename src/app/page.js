@@ -27,7 +27,7 @@ function formatReviewError(err) {
     return {
       title: "Server analisis tidak bisa dihubungi",
       detail: message,
-      action: "Coba beberapa saat lagi atau refresh halaman, lalu ulangi proses.",
+      action: "Coba beberapa saat lagi atau refresh halaman, lalu ulangi lagi prosesnya.",
     };
   }
 
@@ -57,7 +57,7 @@ function formatReviewError(err) {
 function SkeletonBlock({ className = "" }) {
   return (
     <div className={`relative overflow-hidden bg-gray-200 border-2 border-black/10 ${className}`}>
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/60 to-transparent animate-loading-shimmer" />
+      <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/60 to-transparent animate-loading-shimmer" />
     </div>
   );
 }
@@ -101,7 +101,7 @@ function HomeSkeleton() {
         </div>
 
         <div className="lg:col-span-7 min-w-0">
-          <div className="bg-white border-4 border-black p-3 sm:p-7 lg:p-8 shadow-[4px_4px_0px_#111] sm:shadow-[6px_6px_0px_#111] min-h-[220px] sm:min-h-[280px] lg:min-h-[360px] flex flex-col">
+          <div className="bg-white border-4 border-black p-3 sm:p-7 lg:p-8 shadow-[4px_4px_0px_#111] sm:shadow-[6px_6px_0px_#111] min-h-55 sm:min-h-72 lg:min-h-96 flex flex-col">
             <div className="flex-1 border-4 border-black bg-amber-100 p-4 sm:p-8 flex flex-col items-center justify-center gap-3">
               <SkeletonBlock className="h-5 sm:h-6 w-36 sm:w-48 max-w-full" />
               <SkeletonBlock className="h-4 w-32 sm:w-40 max-w-full" />
@@ -283,17 +283,12 @@ export default function Home() {
               <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-1 gap-6 lg:gap-8 lg:items-stretch">
                 <div className="lg:col-span-5 flex">
                   <div className="flex flex-col w-full">
-                    <div className="inline-block bg-[#FFD23F] border-3 border-black px-2.5 sm:px-4 py-1.5 shadow-[4px_4px_0px_#111] font-black text-[10px] sm:text-xs uppercase tracking-wider mb-3 sm:mb-4 self-start max-w-full">
-                      ⚡ AI-Powered ATS Resume Scanner
-                    </div>
-                    <h1 className="text-2xl sm:text-5xl lg:text-5xl xl:text-6xl font-black uppercase tracking-tight mb-3 sm:mb-4 text-black leading-[1.1] break-words">
+                    <h1 className="text-2xl sm:text-5xl lg:text-5xl xl:text-6xl font-black uppercase tracking-tight mb-3 sm:mb-4 text-black leading-[1.1] wrap-break-word">
                       Cek CV-mu Sebelum Dilihat HRD
                     </h1>
                     <p className="text-xs sm:text-base lg:text-lg font-bold text-gray-700 max-w-md mb-5 sm:mb-6">
-                      Dapatkan skor ATS instan, perbaiki tata bahasa, dan optimalkan
-                      pencapaian kerja dengan standar rekrutmen terbaru.
+                      Dapatkan skor ATS Instan, perbaiki tata bahasa, dan optimalkan pencapaian kerja dengan standar rekrutmen terbaru agar Cv mu bisa di Lirik oleh HRD.
                     </p>
-
                     <div className="hidden lg:grid grid-cols-1 gap-3 mt-auto">
                       {[
                         "Skoring ATS Instan",
@@ -383,7 +378,7 @@ export default function Home() {
 
       {/* Auth gate modal */}
       {showAuthGate && (
-        <div className="fixed inset-0 z-[100] bg-black/50 flex items-end sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-100 bg-black/50 flex items-end sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
           <div className="w-full max-w-md bg-white border-4 border-black shadow-[6px_6px_0px_#111] sm:shadow-[8px_8px_0px_#111] p-4 sm:p-6 my-auto">
             <p className="text-[10px] font-black uppercase tracking-wider text-[#3B6FE0] mb-1">
               Login Diperlukan

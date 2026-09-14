@@ -9,7 +9,7 @@ export default function ResumeBuilderLocked() {
           <p className="text-[10px] sm:text-xs font-black uppercase tracking-[0.15em] text-[#3B6FE0] mb-1">
             AI Resume Builder
           </p>
-          <h2 className="text-base sm:text-xl lg:text-2xl font-black uppercase tracking-tight break-words">
+          <h2 className="text-base sm:text-xl lg:text-2xl font-black uppercase tracking-tight wrap-break-word">
             Bangun CV Profesional
           </h2>
         </div>
@@ -52,7 +52,7 @@ export default function ResumeBuilderLocked() {
             Feature Locked
           </span>
 
-          <h3 className="text-lg sm:text-2xl lg:text-3xl font-black uppercase tracking-tight mb-3 max-w-2xl break-words">
+          <h3 className="text-lg sm:text-2xl lg:text-3xl font-black uppercase tracking-tight mb-3 max-w-2xl wrap-break-word">
             Resume Builder Coming Soon!
           </h3>
 

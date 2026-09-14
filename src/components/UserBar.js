@@ -40,11 +40,10 @@ export default function UserBar() {
             Akun CV.AI
           </p>
           <h2 className="text-lg sm:text-2xl font-black uppercase tracking-tight">
-            Tamu
-            <span className="inline-block w-0.5 h-5 sm:h-7 bg-black ml-1 align-middle animate-pulse" />
+            Guest User
           </h2>
           <p className="text-[11px] sm:text-xs font-bold text-gray-600 mt-1">
-            Login untuk simpan history review CV kamu.
+            Login untuk simpan history CV kamu.
           </p>
         </div>
         <div className="flex flex-wrap gap-2 w-full sm:w-auto">
@@ -75,7 +74,6 @@ export default function UserBar() {
         </p>
         <h2 className="text-xl sm:text-3xl font-black uppercase tracking-tight truncate">
           {name}
-          <span className="inline-block w-0.5 h-6 sm:h-8 bg-black ml-1.5 align-middle animate-pulse" />
         </h2>
         <p className="text-[11px] sm:text-xs font-bold text-gray-600 mt-1 truncate">
           {user.email}
@@ -93,7 +91,7 @@ export default function UserBar() {
         <button
           type="button"
           onClick={handleLogout}
-          className="flex-1 sm:flex-none justify-center border-3 border-black bg-[#EF4444] hover:bg-[#dc2626] text-white font-black text-xs uppercase px-3 sm:px-4 py-2.5 shadow-[3px_3px_0px_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111] flex items-center gap-2"
+          className="flex-1 sm:flex-none justify-center border-3 border-black bg-[#EF4444] hover:bg-[#dc2626] text-white font-black text-xs uppercase px-3 sm:px-4 py-2.5 shadow-[3px_3px_0px_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111] flex items-center gap-2 cursor-pointer"
         >
           <span aria-hidden>⎋</span>
           Keluar

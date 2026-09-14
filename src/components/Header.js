@@ -18,7 +18,7 @@ export default function Header({ currentStep = 1 }) {
       <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
         <Link href="/" className="flex items-center gap-2 group min-w-0">
           <div className="bg-[#FFD23F] border-2 border-black px-2 sm:px-2.5 py-1 font-black text-lg sm:text-xl tracking-tight shadow-[2px_2px_0px_#111] group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform shrink-0">
-            CV<span className="text-[#EF4444]">.</span>AI
+            CV
           </div>
           <span className="font-extrabold text-base hidden sm:inline-block tracking-tight uppercase">
             ATS Checker
