@@ -46,7 +46,7 @@ export default function LoginPage() {
           </div>
           <div className="text-center">
           <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight">
-            Login
+            Masuk
           </h1>
           <p className="text-xs sm:text-sm font-bold text-gray-600 mt-1 px-1 mb-4">
             Masuk akun untuk mereview history CV kamu

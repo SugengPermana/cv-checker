@@ -3,6 +3,18 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Header from "@/components/Header";
+import { 
+  Check, 
+  AlertCircle, 
+  ThumbsUp, 
+  ThumbsDown, 
+  PenTool, 
+  FileText, 
+  UserCircle, 
+  Zap, 
+  RotateCcw,
+  Languages,
+} from "lucide-react";
 
 export default function ResultsPage() {
   const router = useRouter();
@@ -79,7 +91,7 @@ export default function ResultsPage() {
   const categoryConfig = {
     penulisan: {
       color: "bg-[#3B6FE0]",
-      textColor: "text-white",
+      textColor: "text-black",
       borderColor: "border-[#3B6FE0]",
       badgeBg: "bg-[#3B6FE0]",
       icon: "✍️",
@@ -95,7 +107,7 @@ export default function ResultsPage() {
     },
     konten: {
       color: "bg-[#EF4444]",
-      textColor: "text-white",
+      textColor: "text-black",
       borderColor: "border-[#EF4444]",
       badgeBg: "bg-[#EF4444]",
       icon: "📇",
@@ -111,10 +123,10 @@ export default function ResultsPage() {
     },
     gaya_bahasa: {
       color: "bg-[#7C5CFC]",
-      textColor: "text-white",
+      textColor: "text-black",
       borderColor: "border-[#7C5CFC]",
       badgeBg: "bg-[#7C5CFC]",
-      icon: "🎙️",
+      icon: <Languages color="black"/>,
       desc: "Mengecek tone/pilihan kata, tag gaya bahasa, serta mendeteksi kata klise.",
     },
   };
@@ -147,8 +159,8 @@ export default function ResultsPage() {
             onClick={() => router.push("/")}
             className="w-full sm:w-auto border-3 border-black bg-[#FFD23F] hover:bg-[#ffe066] font-black px-4 sm:px-5 py-2.5 text-xs sm:text-sm uppercase shadow-[3px_3px_0px_#111] sm:shadow-[4px_4px_0px_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[2px_2px_0px_#111] flex items-center justify-center gap-2"
           >
-            <span>↺</span>
-            <span>Scan CV Lain</span>
+            <RotateCcw size={16} strokeWidth={3} />
+            <span>Upload CV Lain</span>
           </button>
         </div>
 
@@ -210,8 +222,8 @@ export default function ResultsPage() {
                       }`}
                     >
                       <div className="flex items-center gap-2">
-                        <span>{cfg.icon}</span>
-                        <span className="uppercase">{catData.title || catKey}</span>
+                        <span className="text-sm sm:text-xl lg:text-xl">{cfg.icon}</span>
+                        <span>{catData.title || catKey}</span>
                       </div>
                       <span className="font-black px-1.5 py-0.5 bg-black text-white border border-black text-[10px]">
                         {catData.score ?? "--"}
@@ -240,14 +252,14 @@ export default function ResultsPage() {
                   className="bg-white border-4 border-black shadow-[4px_4px_0px_#111] sm:shadow-[6px_6px_0px_#111] transition-all min-w-0 overflow-hidden"
                 >
                   
-                  {/* Accordion Header */}
-                  <button
+                  {/* Category Header (Clickable) */}
+                  <div
                     onClick={() => toggleCategory(catKey)}
-                    className="w-full text-left p-3 sm:p-5 flex items-start sm:items-center justify-between gap-2 sm:gap-4 border-b-2 border-black hover:bg-gray-50 transition-colors min-w-0"
+                    className={`p-3 sm:p-5 flex items-center justify-between cursor-pointer transition-colors select-none min-w-0 hover:brightness-95 ${cfg.textColor}`}
                   >
-                    <div className="flex items-start sm:items-center gap-2 sm:gap-3 min-w-0">
-                      <div className={`w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-none border-2 border-black ${cfg.color} flex items-center justify-center text-xl sm:text-2xl shadow-[2px_2px_0px_#111]`}>
-                        {cfg.icon}
+                    <div className={`flex items-center gap-3 sm:gap-4 min-w-0`}>
+                      <div className={`w-10 h-10 sm:w-12 sm:h-12 ${cfg.badgeBg} border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_#111] text-black shrink-0`}>
+                        <span className="text-xl sm:text-2xl lg:text-3xl">{cfg.icon}</span>
                       </div>
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
@@ -271,7 +283,7 @@ export default function ResultsPage() {
                     }`}>
                       ▼
                     </div>
-                  </button>
+                  </div>
 
                   {/* Accordion Expanded Content */}
                   {isExpanded && (
@@ -331,7 +343,7 @@ export default function ResultsPage() {
                                   <div className={`w-7 h-7 rounded-full border-2 border-black flex items-center justify-center font-black text-xs shrink-0 mt-0.5 shadow-[1px_1px_0px_#111] ${
                                     hasIssues ? "bg-[#FFD23F] text-black" : "bg-[#2ECC71] text-black"
                                   }`}>
-                                    {hasIssues ? "!" : "✓"}
+                                    {hasIssues ? <AlertCircle size={16} strokeWidth={3} /> : <Check size={16} strokeWidth={3} />}
                                   </div>
                                   <div className="min-w-0">
                                     <h4 className="font-black text-sm sm:text-lg uppercase tracking-tight break-words">
@@ -394,7 +406,7 @@ export default function ResultsPage() {
                                       <div className="bg-gray-100 border-2 border-black p-3.5 blur-sm opacity-50 select-none overflow-hidden">
                                         <div className="text-xs font-mono bg-white border border-black p-2 break-all">
                                           <span className="line-through text-rose-600 font-bold mr-2">
-                                            "{suggestions[2]?.original || "Saran tersembunyi..."}"
+                                            &quot;{suggestions[2]?.original || "Saran tersembunyi..."}&quot;
                                           </span>
                                         </div>
                                       </div>
@@ -427,7 +439,7 @@ export default function ResultsPage() {
                                   }`}
                                   title="Membantu"
                                 >
-                                  👍
+                                  <ThumbsUp size={12} strokeWidth={3} />
                                 </button>
                                 <button
                                   onClick={() => handleFeedback(finding.id, "down")}
@@ -436,7 +448,7 @@ export default function ResultsPage() {
                                   }`}
                                   title="Kurang membantu"
                                 >
-                                  👎
+                                  <ThumbsDown size={12} strokeWidth={3} />
                                 </button>
                               </div>
 

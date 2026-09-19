@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { UploadCloud, FileText } from 'lucide-react';
 
 export default function UploadZone({ onFileSelect, selectedFile }) {
   const [isDragging, setIsDragging] = useState(false);
@@ -55,13 +56,15 @@ export default function UploadZone({ onFileSelect, selectedFile }) {
       />
       <label htmlFor="cvFile" className="cursor-pointer flex-1 flex flex-col items-center justify-center min-w-0 px-1">
         {selectedFile ? (
-          <div className="min-w-0 w-full">
+          <div className="min-w-0 w-full flex flex-col items-center">
+            <FileText size={48} strokeWidth={2} className="mb-3 text-emerald-600" />
             <p className="font-bold text-base sm:text-lg mb-2">File Terpilih:</p>
             <p className="underline font-mono text-sm sm:text-xl break-all">{selectedFile.name}</p>
             <p className="text-xs sm:text-sm mt-2 text-gray-600">Klik atau drag untuk mengganti file</p>
           </div>
         ) : (
-          <div className="min-w-0">
+          <div className="min-w-0 flex flex-col items-center">
+            <UploadCloud size={48} strokeWidth={2} className="mb-3 text-black" />
             <p className="font-bold text-base sm:text-xl mb-2">Drag & Drop CV di sini</p>
             <p className="text-xs sm:text-sm font-semibold">atau Klik untuk Telusuri File</p>
             <p className="text-[11px] sm:text-xs text-gray-500 mt-3 sm:mt-4">Mendukung format PDF & DOCX (Maks 5MB)</p>

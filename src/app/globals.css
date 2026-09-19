@@ -100,6 +100,15 @@
     animation: loading-step-in 0.35s ease-out both;
   }
 
+  @keyframes page-enter {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-page-enter {
+    animation: page-enter 0.4s ease-out forwards;
+  }
+
   .animate-loading-dot {
     animation: loading-dot 1.2s ease-in-out infinite;
   }

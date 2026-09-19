@@ -3,13 +3,13 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Header from "@/components/Header";
+import { Check, Settings, AlertTriangle, RotateCcw } from "lucide-react";
 
 export default function LoadingPage() {
   const router = useRouter();
   const [activeStep, setActiveStep] = useState(0); // 0, 1, 2, 3, 4 (4 = all complete)
   const [apiDone, setApiDone] = useState(false);
   const [error, setError] = useState(null);
-  const [statusTick, setStatusTick] = useState(0);
 
   const steps = [
     { title: "Membaca resume kamu", sub: "Parsing your resume" },
@@ -18,11 +18,12 @@ export default function LoadingPage() {
     { title: "Menyusun rekomendasi", sub: "Generating recommendations" },
   ];
 
-  const statusMessages = [
-    "Memindai struktur ATS...",
-    "Mengecek pencapaian terukur...",
-    "Menilai ejaan & tata bahasa...",
-    "Menyusun saran perbaikan...",
+  const stepStatus = [
+    "Memindai struktur dokumen dan mengekstrak teks CV...",
+    "Mengevaluasi tata bahasa, format, dan pencapaian terukur...",
+    "Mencocokkan keyword hard skill dan soft skill dengan standar ATS...",
+    "Menyusun laporan skor akhir dan saran perbaikan...",
+    "Finalisasi laporan..."
   ];
 
   useEffect(() => {
@@ -72,20 +73,16 @@ export default function LoadingPage() {
       });
     }, 1600);
 
-    const statusInterval = setInterval(() => {
-      setStatusTick((prev) => prev + 1);
-    }, 1800);
-
     return () => {
       clearInterval(interval);
       clearInterval(checkStatus);
-      clearInterval(statusInterval);
     };
   }, [router, steps.length]);
 
   // When step reaches 4 and API is done, redirect to results with transition
   useEffect(() => {
-    if (activeStep >= 4 && apiDone && !error) {
+    if (activeStep < 4) return;
+    if (apiDone && !error) {
       const timeout = setTimeout(() => {
         router.push("/results");
       }, 800);
@@ -94,7 +91,7 @@ export default function LoadingPage() {
   }, [activeStep, apiDone, error, router]);
 
   const progressPct = Math.min((activeStep / 4) * 100, 100);
-  const liveStatus = statusMessages[statusTick % statusMessages.length];
+  const liveStatus = stepStatus[Math.min(activeStep, 4)];
 
   return (
     <div className="min-h-screen bg-[#F5F3EF] text-black flex flex-col font-sans">
@@ -125,7 +122,7 @@ export default function LoadingPage() {
                   AI Processing Engine
                 </span>
                 <h2 className="text-lg sm:text-2xl md:text-3xl font-black uppercase tracking-tight flex items-center gap-2 flex-wrap">
-                  Analisis AI Berjalan
+                  Analisis AI Sedang Berjalan
                   <span className="inline-flex gap-1 ml-1" aria-hidden>
                     <span className="w-1.5 h-1.5 rounded-full bg-black animate-loading-dot" />
                     <span className="w-1.5 h-1.5 rounded-full bg-black animate-loading-dot animate-loading-dot-delay-1" />
@@ -177,11 +174,11 @@ export default function LoadingPage() {
                     <div className="shrink-0 mt-0.5">
                       {isDone ? (
                         <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#2ECC71] border-2 border-black flex items-center justify-center font-black text-black shadow-[2px_2px_0px_#111] animate-loading-step-in text-sm">
-                          ✓
+                          <Check size={16} strokeWidth={3} />
                         </div>
                       ) : isActive ? (
-                        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#FFD23F] border-2 border-black flex items-center justify-center font-black text-black animate-spin shadow-[2px_2px_0px_#111] text-sm">
-                          ⚙
+                        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#FFD23F] border-2 border-black flex items-center justify-center font-black text-black shadow-[2px_2px_0px_#111] text-sm">
+                          <Settings size={16} strokeWidth={3} className="animate-spin" />
                         </div>
                       ) : (
                         <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white border-2 border-gray-400 flex items-center justify-center text-gray-400 font-bold text-sm">
@@ -226,20 +223,31 @@ export default function LoadingPage() {
             </div>
 
             {error && (
-              <div className="mt-6 border-4 border-black bg-rose-200 p-5 shadow-[4px_4px_0px_#111] relative z-10">
-                <div className="flex items-start gap-3 mb-4">
-                  <span className="text-2xl shrink-0">⚠️</span>
+              <div className="bg-rose-200 border-4 border-black p-4 sm:p-6 md:p-8 mt-6 shadow-[6px_6px_0px_#111]">
+                <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                   <div>
-                    <p className="font-black text-rose-900 text-sm uppercase tracking-tight mb-1">Gagal Memproses CV</p>
-                    <p className="font-bold text-rose-800 text-xs leading-relaxed">{error}</p>
+                    <div className="flex items-center gap-2 mb-2">
+                      <AlertTriangle size={24} strokeWidth={2.5} className="text-rose-900" />
+                      <h3 className="font-black uppercase text-rose-900 text-lg sm:text-xl">
+                        Ada yang salah...
+                      </h3>
+                    </div>
+                    <p className="font-bold text-rose-800 text-sm sm:text-base leading-relaxed break-words">
+                      {error}
+                    </p>
                   </div>
+                  
+                  <button
+                    onClick={() => {
+                      sessionStorage.removeItem("cvReviewError");
+                      sessionStorage.removeItem("cvReviewResult");
+                      router.push("/");
+                    }}
+                    className="flex items-center gap-2 shrink-0 bg-white hover:bg-gray-100 border-3 border-black px-4 sm:px-6 py-3 font-black text-xs sm:text-sm uppercase text-black shadow-[3px_3px_0px_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#333] transition-all cursor-pointer"
+                  >
+                    <RotateCcw size={16} strokeWidth={3} /> Upload Ulang CV
+                  </button>
                 </div>
-                <button
-                  onClick={() => router.push('/')}
-                  className="w-full border-3 border-black bg-black text-white font-black text-sm uppercase py-2.5 shadow-[3px_3px_0px_#333] hover:bg-gray-800 active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#333] transition-all"
-                >
-                  ↺ Upload Ulang CV
-                </button>
               </div>
             )}
           </div>
@@ -255,21 +263,12 @@ export default function LoadingPage() {
 
             {/* Skeleton Ring Score */}
             <div className="flex flex-col items-center justify-center py-6 bg-[#F5F3EF] border-2 border-black mb-6 shadow-[3px_3px_0px_#111]">
-              <div className="relative w-28 h-28 animate-loading-float">
-                {/* Spinning dashed ring */}
-                <div
-                  className="absolute inset-0 rounded-full border-4 border-dashed border-black/30 animate-loading-ring-spin"
-                  aria-hidden
-                />
-                <div className="w-28 h-28 rounded-full border-4 border-black bg-gray-200 flex items-center justify-center relative overflow-hidden shadow-[2px_2px_0px_#111]">
-                  {/* Skeleton shimmer circle */}
-                  <div className="absolute inset-0 overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/60 to-transparent animate-loading-shimmer" />
-                  </div>
-                  <span className="relative z-10 font-black text-2xl text-gray-400">
-                    ???
-                  </span>
-                </div>
+              <div className="w-28 h-28 rounded-full border-4 border-black bg-gray-200 flex items-center justify-center relative shadow-[2px_2px_0px_#111]">
+                {/* Skeleton spinning ring */}
+                <div className="absolute inset-[-4px] rounded-full border-4 border-transparent border-t-[#3B6FE0] animate-spin" />
+                <span className="relative z-10 font-black text-2xl text-gray-400 animate-pulse">
+                  ???
+                </span>
               </div>
               <p className="text-xs font-extrabold uppercase mt-3 text-gray-600 tracking-wider flex items-center gap-1.5">
                 Menghitung Skor
@@ -284,10 +283,11 @@ export default function LoadingPage() {
             {/* Category Skeleton Bars */}
             <div className="space-y-4 mb-6">
               {[
+                "Penulisan",
+                "Format",
                 "Konten",
-                "Tampilan/Struktur",
-                "Kelengkapan ATS",
-                "Penyesuaian"
+                "Skill",
+                "Gaya Bahasa"
               ].map((category, i) => (
                 <div key={i} className="flex items-center justify-between text-xs font-bold">
                   <span className="uppercase text-gray-700">{category}</span>
@@ -300,14 +300,6 @@ export default function LoadingPage() {
                 </div>
               ))}
             </div>
-
-            {/* Disabled Button */}
-            <button
-              disabled
-              className="w-full border-2 border-black bg-gray-200 text-gray-500 font-black py-3 uppercase text-sm cursor-not-allowed opacity-60 shadow-[2px_2px_0px_#111]"
-            >
-              Buka Laporan Lengkap
-            </button>
           </div>
 
         </div>

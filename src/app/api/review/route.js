@@ -59,7 +59,7 @@ export async function POST(request) {
       return NextResponse.json(
         {
           error:
-            "Terjadi kesalahan saat memproses data dengan AI. Silakan coba lagi.",
+            " Terjadi kesalahan saat memproses data dengan AI. Silahkan coba lagi.",
         },
         { status: 500 }
       );
