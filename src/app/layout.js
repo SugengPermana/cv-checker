@@ -16,7 +16,7 @@ const poppins = Poppins({
 });
 
 export const metadata = {
-  title: 'AI CV Checker',
+  title: 'CvChecker',
   description: 'Review CV dan Resume instan dengan kecerdasan buatan bergaya Neobrutalism',
 };
 
