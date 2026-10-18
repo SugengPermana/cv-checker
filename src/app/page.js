@@ -56,7 +56,7 @@ function formatReviewError(err) {
 
 function SkeletonBlock({ className = "" }) {
   return (
-    <div className={`relative overflow-hidden bg-gray-200 border-2 border-black/10 ${className}`}>
+    <div className={`relative overflow-hidden bg-neutral-200/70 rounded-md ${className}`}>
       <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/60 to-transparent animate-loading-shimmer" />
     </div>
   );
@@ -66,7 +66,7 @@ function HomeSkeleton() {
   return (
     <div className="w-full min-w-0" aria-busy="true" aria-label="Memuat halaman">
       {/* UserBar skeleton */}
-      <div className="mb-5 lg:mb-6 bg-white border-4 border-black rounded-xl p-3 sm:p-5 shadow-[4px_4px_0px_#111]">
+      <div className="mb-5 lg:mb-6 bg-neutral-50 border border-neutral-200 rounded-xl p-4 sm:p-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
           <div className="space-y-2 flex-1 min-w-0">
             <SkeletonBlock className="h-3 w-24 sm:w-28" />
@@ -74,16 +74,16 @@ function HomeSkeleton() {
             <SkeletonBlock className="h-3 w-32 sm:w-40" />
           </div>
           <div className="flex gap-2 w-full sm:w-auto">
-            <SkeletonBlock className="h-10 flex-1 sm:w-24" />
-            <SkeletonBlock className="h-10 flex-1 sm:w-24" />
+            <SkeletonBlock className="h-10 flex-1 sm:w-24 rounded-md" />
+            <SkeletonBlock className="h-10 flex-1 sm:w-24 rounded-md" />
           </div>
         </div>
       </div>
 
       {/* Tabs skeleton */}
-      <div className="mb-6 lg:mb-8 bg-[#F5F3EF] border-4 border-black rounded-xl p-1 sm:p-1.5 shadow-[4px_4px_0px_#111] grid grid-cols-2 gap-1 sm:gap-1.5">
-        <SkeletonBlock className="h-10 sm:h-12 rounded-lg" />
-        <SkeletonBlock className="h-10 sm:h-12 rounded-lg" />
+      <div className="mb-6 lg:mb-8 bg-neutral-100 rounded-lg p-1 grid grid-cols-2 gap-1">
+        <SkeletonBlock className="h-10 sm:h-11 rounded-md" />
+        <SkeletonBlock className="h-10 sm:h-11 rounded-md" />
       </div>
 
       {/* Content skeleton */}
@@ -94,25 +94,25 @@ function HomeSkeleton() {
           <SkeletonBlock className="h-10 sm:h-12 w-4/5" />
           <SkeletonBlock className="h-14 sm:h-16 w-full max-w-md" />
           <div className="hidden lg:grid gap-3 pt-4">
-            <SkeletonBlock className="h-11 w-full" />
-            <SkeletonBlock className="h-11 w-full" />
-            <SkeletonBlock className="h-11 w-full" />
+            <SkeletonBlock className="h-11 w-full rounded-lg" />
+            <SkeletonBlock className="h-11 w-full rounded-lg" />
+            <SkeletonBlock className="h-11 w-full rounded-lg" />
           </div>
         </div>
 
         <div className="lg:col-span-7 min-w-0">
-          <div className="bg-white border-4 border-black p-3 sm:p-7 lg:p-8 shadow-[4px_4px_0px_#111] sm:shadow-[6px_6px_0px_#111] min-h-55 sm:min-h-72 lg:min-h-96 flex flex-col">
-            <div className="flex-1 border-4 border-black bg-amber-100 p-4 sm:p-8 flex flex-col items-center justify-center gap-3">
+          <div className="bg-white border border-neutral-200 rounded-2xl p-4 sm:p-6 lg:p-8 min-h-55 sm:min-h-72 lg:min-h-96 flex flex-col">
+            <div className="flex-1 border-2 border-dashed border-neutral-300 rounded-2xl bg-neutral-50 p-4 sm:p-8 flex flex-col items-center justify-center gap-3">
               <SkeletonBlock className="h-5 sm:h-6 w-36 sm:w-48 max-w-full" />
               <SkeletonBlock className="h-4 w-32 sm:w-40 max-w-full" />
               <SkeletonBlock className="h-3 w-40 sm:w-52 max-w-full mt-2" />
             </div>
-            <SkeletonBlock className="h-12 sm:h-14 w-full mt-4 sm:mt-6" />
+            <SkeletonBlock className="h-12 sm:h-14 w-full mt-4 sm:mt-6 rounded-xl" />
           </div>
         </div>
       </div>
 
-      <p className="mt-6 text-center text-xs font-black uppercase tracking-wider text-gray-500">
+      <p className="mt-6 text-center text-xs font-medium text-neutral-400">
         Menyiapkan halaman...
       </p>
     </div>
@@ -263,7 +263,7 @@ export default function Home() {
   const pageLoading = !tabReady || authLoading;
 
   return (
-    <div className="min-h-screen bg-[#F5F3EF] font-sans flex flex-col">
+    <div className="min-h-screen bg-white font-sans flex flex-col">
       <Header currentStep={1} />
 
       <main className="max-w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 lg:py-10 flex-1 flex flex-col w-full min-w-0">
@@ -284,10 +284,10 @@ export default function Home() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-1 gap-6 lg:gap-8 lg:items-stretch">
                   <div className="lg:col-span-5 flex">
                     <div className="flex flex-col w-full">
-                      <h1 className="text-2xl sm:text-5xl lg:text-5xl xl:text-6xl font-black uppercase tracking-tight mb-3 sm:mb-4 text-black leading-[1.1] wrap-break-word">
+                      <h1 className="text-3xl sm:text-5xl lg:text-5xl xl:text-6xl font-bold tracking-tight mb-3 sm:mb-4 text-neutral-900 leading-[1.1] wrap-break-word">
                         Cek CV-mu Sebelum Dilihat HRD
                       </h1>
-                      <p className="text-xs sm:text-base lg:text-lg font-bold text-gray-700 max-w-md mb-5 sm:mb-6">
+                      <p className="text-sm sm:text-base lg:text-lg font-normal text-neutral-500 max-w-md mb-5 sm:mb-6 leading-relaxed">
                         Dapatkan skor ATS Instan, perbaiki tata bahasa, dan optimalkan pencapaian kerja dengan standar rekrutmen terbaru agar Cv mu bisa di Lirik oleh HRD.
                       </p>
                       <div className="hidden lg:grid grid-cols-1 gap-3 mt-auto">
@@ -298,7 +298,7 @@ export default function Home() {
                         ].map((label) => (
                           <div
                             key={label}
-                            className="bg-white border-2 border-black px-4 py-3 shadow-[2px_2px_0px_#111] font-black text-xs uppercase"
+                            className="border border-neutral-200 rounded-lg bg-white p-4 hover:border-neutral-300 transition-colors font-medium text-sm text-neutral-800"
                           >
                             {label}
                           </div>
@@ -309,37 +309,37 @@ export default function Home() {
 
                   <div className="lg:col-span-7 flex">
                     <div className="flex flex-col w-full min-h-0">
-                      <div className="bg-white border-4 border-black p-3 sm:p-7 lg:p-8 w-full flex-1 flex flex-col min-h-0 min-w-0 shadow-[4px_4px_0px_#111] sm:shadow-[6px_6px_0px_#111]">
+                      <div className="bg-white border border-neutral-200 rounded-2xl p-4 sm:p-6 lg:p-8 w-full flex-1 flex flex-col min-h-0 min-w-0 shadow-xs">
                         <div className="flex-1 min-h-0 flex flex-col">
                           <UploadZone selectedFile={file} onFileSelect={handleFileSelect} />
                         </div>
 
                         {errorInfo && (
-                          <div className="mt-6 shrink-0 border-3 border-black bg-rose-200 p-4 shadow-[3px_3px_0px_#111]">
-                            <p className="font-black text-rose-900 text-sm uppercase mb-1">
+                          <div className="mt-6 shrink-0 border border-red-200 bg-red-50/70 rounded-xl p-4">
+                            <p className="font-semibold text-red-900 text-sm mb-1">
                               ⚠️ {errorInfo.title}
                             </p>
-                            <p className="font-bold text-rose-800 text-xs leading-relaxed mb-2">
+                            <p className="text-red-700 text-xs leading-relaxed mb-2">
                               {errorInfo.detail}
                             </p>
-                            <p className="font-extrabold text-rose-950 text-xs">
+                            <p className="font-medium text-red-800 text-xs">
                               Yang harus dilakukan: {errorInfo.action}
                             </p>
                           </div>
                         )}
 
                         {!user && guestMode && (
-                          <div className="mt-4 shrink-0 border-2 border-black bg-[#FFD23F]/40 px-3 py-2 text-xs font-bold">
+                          <div className="mt-4 shrink-0 border border-amber-200 bg-amber-50 text-amber-800 rounded-lg px-3.5 py-2.5 text-xs font-medium">
                             Kamu Berada di mode Tamu, Silahkan Login atau Daftar untuk menyimpan history
                           </div>
                         )}
 
                         {file && (
-                          <div className="mt-8 shrink-0">
+                          <div className="mt-6 shrink-0">
                             <button
                               onClick={handleReviewClick}
                               disabled={loading}
-                              className="w-full border-4 border-black bg-[#2ECC71] hover:bg-[#27ae60] text-black font-black px-3 sm:px-6 py-3 sm:py-4 text-sm sm:text-lg uppercase shadow-[4px_4px_0px_#111] sm:shadow-[6px_6px_0px_#111] transition-all active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0px_#111] disabled:opacity-50 leading-snug"
+                              className="w-full bg-black hover:bg-neutral-800 text-white font-medium px-4 sm:px-6 py-3.5 sm:py-4 text-sm sm:text-base rounded-xl transition-all shadow-xs disabled:opacity-50 disabled:cursor-not-allowed leading-snug cursor-pointer"
                             >
                               {loading
                                 ? "Memproses CV..."
@@ -357,9 +357,9 @@ export default function Home() {
                         ].map((label) => (
                           <div
                             key={label}
-                            className="bg-white border-2 border-black p-3 shadow-[2px_2px_0px_#111]"
+                            className="border border-neutral-200 rounded-lg bg-white p-4 hover:border-neutral-300 transition-colors"
                           >
-                            <span className="font-black text-xs uppercase text-gray-800">
+                            <span className="font-medium text-xs text-neutral-800">
                               {label}
                             </span>
                           </div>
@@ -380,36 +380,36 @@ export default function Home() {
 
       {/* Auth gate modal */}
       {showAuthGate && (
-        <div className="fixed inset-0 z-100 bg-black/50 flex items-end sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
-          <div className="w-full max-w-md bg-white border-4 border-black shadow-[6px_6px_0px_#111] sm:shadow-[8px_8px_0px_#111] p-4 sm:p-6 my-auto">
-            <p className="text-[10px] font-black uppercase tracking-wider text-[#3B6FE0] mb-1">
+        <div className="fixed inset-0 z-100 bg-black/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="w-full max-w-md bg-white border border-neutral-200 rounded-2xl shadow-xl p-5 sm:p-6 my-auto">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 mb-1">
               Login Diperlukan
             </p>
-            <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight mb-2">
+            <h3 className="text-xl font-bold tracking-tight text-neutral-900 mb-2">
               Masuk dulu sebelum cek CV
             </h3>
-            <p className="text-xs sm:text-sm font-semibold text-gray-700 mb-5 leading-relaxed">
+            <p className="text-xs sm:text-sm font-normal text-neutral-500 mb-5 leading-relaxed">
               Kami sarankan Login terlebih dahulu supaya hasil review tersimpan di Riwayat CV agar bisa dicek ulang kapan saja. Ataupun lanjut sebagai Guest, hasil akan tetap tersimpan tapi tidak tersimpan di Riwayat CV.
             </p>
 
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               <Link
                 href="/login"
-                className="block w-full text-center border-3 border-black bg-[#3B6FE0] hover:bg-[#2f5cc4] text-white font-black uppercase py-3 shadow-[3px_3px_0px_#111]"
+                className="block w-full text-center bg-black hover:bg-neutral-800 text-white font-medium text-xs sm:text-sm uppercase py-3 rounded-md transition-colors"
               >
                 Login / Daftar
               </Link>
               <button
                 type="button"
                 onClick={continueAsGuest}
-                className="w-full border-3 border-black bg-[#FFD23F] hover:bg-[#ffe066] text-black font-black uppercase py-3 shadow-[3px_3px_0px_#111]"
+                className="w-full border border-neutral-300 bg-white hover:bg-neutral-50 text-neutral-900 font-medium text-xs sm:text-sm uppercase py-3 rounded-md transition-colors cursor-pointer"
               >
                 Lanjut sebagai Guest
               </button>
               <button
                 type="button"
                 onClick={() => setShowAuthGate(false)}
-                className="w-full border-2 border-black bg-white hover:bg-gray-50 font-black uppercase text-xs py-2.5"
+                className="w-full text-neutral-500 hover:text-neutral-900 font-medium uppercase text-xs py-2 transition-colors cursor-pointer"
               >
                 Batal
               </button>

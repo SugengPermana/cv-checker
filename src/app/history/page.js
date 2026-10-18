@@ -107,7 +107,7 @@ export default function HistoryPage() {
         .eq("id", deleteId);
 
       if (delErr) throw delErr;
-      
+
       setItems((prev) => prev.filter((item) => item.id !== deleteId));
       setDeleteId(null);
     } catch (err) {
@@ -119,7 +119,7 @@ export default function HistoryPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F3EF] font-sans flex flex-col">
+    <div className="min-h-screen bg-white font-sans flex flex-col">
       <Header currentStep={1} />
 
       <main className="w-full lg:max-w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 flex-1 min-w-0 animate-page-enter">
@@ -129,49 +129,49 @@ export default function HistoryPage() {
 
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-5 sm:mb-6">
           <div className="min-w-0">
-            <p className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#3B6FE0] mb-1 flex items-center gap-1">
-              <FileText size={14} strokeWidth={3} /> Riwayat Analisis
+            <p className="text-[11px] sm:text-xs font-medium uppercase tracking-wider text-neutral-500 mb-1 flex items-center gap-1.5">
+              <FileText size={14} strokeWidth={2} /> Riwayat Analisis
             </p>
-            <h1 className="text-2xl sm:text-4xl font-black uppercase tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900">
               History CV
             </h1>
           </div>
         </div>
 
         {saveHint && (
-          <div className="mb-4 border-3 border-black bg-amber-100 p-4 font-bold text-amber-950 text-sm shadow-[3px_3px_0px_#111]">
+          <div className="mb-4 border border-amber-200 bg-amber-50 rounded-xl p-4 font-medium text-amber-900 text-sm">
             Review berhasil, tapi history gagal disimpan: {saveHint}
           </div>
         )}
 
         {error && (
-          <div className="mb-4 border-3 border-black bg-rose-200 p-4 font-bold text-rose-900 text-sm shadow-[3px_3px_0px_#111]">
+          <div className="mb-4 border border-red-200 bg-red-50 rounded-xl p-4 font-medium text-red-900 text-sm">
             {error}
           </div>
         )}
 
         {loading || authLoading ? (
-          <div className="bg-white border-4 border-black p-8 shadow-[4px_4px_0px_#111] space-y-4">
-            <div className="h-4 w-40 bg-gray-200 border border-black/10 animate-pulse" />
-            <div className="h-24 bg-gray-200 border border-black/10 animate-pulse" />
-            <div className="h-24 bg-gray-200 border border-black/10 animate-pulse" />
-            <p className="text-center text-xs font-black uppercase text-gray-500">
+          <div className="bg-neutral-50 border border-neutral-200 rounded-2xl p-6 sm:p-8 space-y-4">
+            <div className="h-4 w-40 bg-neutral-200/70 rounded-md animate-pulse" />
+            <div className="h-20 bg-neutral-200/70 rounded-xl animate-pulse" />
+            <div className="h-20 bg-neutral-200/70 rounded-xl animate-pulse" />
+            <p className="text-center text-xs font-medium text-neutral-400">
               Memuat history...
             </p>
           </div>
         ) : items.length === 0 ? (
-          <div className="bg-white border-4 border-black p-5 sm:p-10 shadow-[4px_4px_0px_#111] sm:shadow-[6px_6px_0px_#111] text-center">
-            <Search size={48} strokeWidth={2} className="mx-auto mb-4 text-gray-400" />
-            <p className="text-lg sm:text-xl font-black uppercase mb-2">Belum ada history</p>
-            <p className="text-sm font-bold text-gray-600 mb-2">
+          <div className="bg-white border border-neutral-200 rounded-2xl p-8 sm:p-12 text-center shadow-xs">
+            <Search size={44} strokeWidth={1.5} className="mx-auto mb-4 text-neutral-400" />
+            <p className="text-lg sm:text-xl font-bold text-neutral-900 mb-1">Belum ada history</p>
+            <p className="text-sm font-normal text-neutral-500 mb-1">
               Review CV saat login — hasilnya akan tersimpan di sini.
             </p>
-            <p className="text-xs font-semibold text-gray-500 mb-6">
+            <p className="text-xs text-neutral-400 mb-6">
               Mode guest tidak menyimpan history.
             </p>
             <Link
               href="/"
-              className="inline-block border-3 border-black bg-[#2ECC71] font-black text-sm uppercase px-5 py-3 shadow-[3px_3px_0px_#111]"
+              className="inline-block bg-black hover:bg-neutral-800 text-white font-medium text-sm rounded-lg px-5 py-2.5 transition-colors shadow-xs"
             >
               Mulai Review CV
             </Link>
@@ -181,48 +181,48 @@ export default function HistoryPage() {
             {items.map((item) => (
               <div
                 key={item.id}
-                className="flex flex-col bg-white border-4 border-black shadow-[3px_3px_0px_#111] sm:shadow-[4px_4px_0px_#111] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_#111] transition-all min-w-0 overflow-hidden"
+                className="flex flex-col bg-white border border-neutral-200 hover:border-neutral-300 rounded-xl shadow-xs hover:shadow-md transition-all min-w-0 overflow-hidden group"
               >
-                <div 
-                  role="button" 
-                  tabIndex={0} 
-                  onClick={() => openResult(item.id)} 
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => openResult(item.id)}
                   onKeyDown={(e) => e.key === 'Enter' && openResult(item.id)}
-                  className="p-3 sm:p-5 flex-1 cursor-pointer"
+                  className="p-4 sm:p-5 flex-1 cursor-pointer"
                 >
                   <div className="flex items-start justify-between gap-3 mb-3">
                     <div className="min-w-0 flex-1">
-                      <p className="font-black uppercase text-sm truncate pr-2">
+                      <p className="font-semibold text-neutral-900 text-sm truncate pr-2">
                         {item.file_name || "CV Check"}
                       </p>
-                      <p className="text-[11px] font-bold text-gray-500 mt-0.5">
+                      <p className="text-xs text-neutral-400 mt-0.5">
                         {new Date(item.created_at).toLocaleString("id-ID")}
                       </p>
                     </div>
-                    <span className="shrink-0 bg-[#FFD23F] border-2 border-black px-2 py-0.5 font-black text-sm shadow-[1px_1px_0px_#111]">
+                    <span className="shrink-0 bg-neutral-900 text-white px-2.5 py-1 rounded-md font-bold text-xs">
                       {item.overall_score ?? "--"}
                     </span>
                   </div>
-                  <p className="text-xs font-semibold text-gray-700 line-clamp-2 mb-3">
+                  <p className="text-xs text-neutral-600 line-clamp-2 mb-3 leading-relaxed">
                     {item.summary || "Tidak ada ringkasan."}
                   </p>
-                  <div className="flex items-center gap-2 text-[10px] font-black uppercase">
-                    <span className="bg-[#F5F3EF] border border-black px-2 py-0.5">
+                  <div className="flex items-center gap-2 text-xs font-medium">
+                    <span className="bg-neutral-100 border border-neutral-200 rounded-md px-2 py-0.5 text-neutral-700">
                       ATS {item.ats_score ?? "--"}%
                     </span>
-                    <span className="bg-[#2ECC71]/30 border border-black px-2 py-0.5">
+                    <span className="bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-md px-2 py-0.5">
                       {item.status}
                     </span>
                   </div>
                 </div>
-                
+
                 {/* Delete button positioned independently */}
-                <div className="border-t-2 border-black p-2 flex justify-end bg-gray-50">
+                <div className="border-t border-neutral-100 p-2.5 flex justify-end bg-neutral-50/50">
                   <button
                     onClick={(e) => { e.stopPropagation(); setDeleteId(item.id); }}
-                    className="flex items-center justify-center gap-1.5 border-2 border-black bg-white hover:bg-rose-100 text-rose-600 font-bold text-[10px] uppercase px-3 py-1.5 shadow-[1px_1px_0px_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all"
+                    className="flex items-center justify-center gap-1.5 bg-white border border-neutral-200 hover:border-red-200 hover:bg-red-50 text-neutral-500 hover:text-red-600 font-medium text-xs rounded-md px-3 py-1.5 transition-all cursor-pointer"
                   >
-                    <Trash2 size={12} strokeWidth={3} /> Hapus
+                    <Trash2 size={12} strokeWidth={2} /> Hapus
                   </button>
                 </div>
               </div>
@@ -232,29 +232,29 @@ export default function HistoryPage() {
 
         {/* Delete Confirmation Modal */}
         {deleteId && (
-          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-white border-4 border-black p-6 w-full max-w-sm shadow-[8px_8px_0px_#111] animate-loading-step-in">
-              <div className="flex items-center gap-3 mb-4 text-rose-600">
-                <AlertCircle size={28} strokeWidth={2.5} />
-                <h3 className="text-lg font-black uppercase text-black">Hapus History?</h3>
+          <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+            <div className="bg-white border border-neutral-200 rounded-2xl p-6 w-full max-w-sm shadow-xl animate-loading-step-in">
+              <div className="flex items-center gap-3 mb-4 text-red-600">
+                <AlertCircle size={24} strokeWidth={2} />
+                <h3 className="text-base font-bold text-neutral-900">Hapus History?</h3>
               </div>
-              <p className="text-sm font-bold text-gray-700 mb-6">
+              <p className="text-xs sm:text-sm font-normal text-neutral-500 mb-6 leading-relaxed">
                 Riwayat CV ini akan dihapus permanen dan tidak bisa dikembalikan. Yakin?
               </p>
-              <div className="flex items-center justify-end gap-3">
+              <div className="flex items-center justify-end gap-2.5">
                 <button
                   onClick={() => setDeleteId(null)}
                   disabled={isDeleting}
-                  className="border-3 border-black bg-white hover:bg-gray-100 font-black text-xs uppercase px-4 py-2.5 shadow-[2px_2px_0px_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111] disabled:opacity-50"
+                  className="border border-neutral-300 bg-white hover:bg-neutral-50 font-medium text-xs rounded-lg px-4 py-2 transition-colors cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   onClick={confirmDelete}
                   disabled={isDeleting}
-                  className="flex items-center gap-2 border-3 border-black bg-rose-500 hover:bg-rose-600 text-white font-black text-xs uppercase px-4 py-2.5 shadow-[2px_2px_0px_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111] disabled:opacity-50"
+                  className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-medium text-xs rounded-lg px-4 py-2 transition-colors cursor-pointer shadow-xs disabled:opacity-50"
                 >
-                  {isDeleting ? "Menghapus..." : <><Trash2 size={14} strokeWidth={3} /> Hapus</>}
+                  {isDeleting ? "Menghapus..." : <><Trash2 size={13} strokeWidth={2} /> Hapus</>}
                 </button>
               </div>
             </div>

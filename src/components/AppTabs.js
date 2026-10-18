@@ -8,7 +8,7 @@ export default function AppTabs({ activeTab, onChange }) {
 
   return (
     <nav
-      className="w-full min-w-0 bg-[#F5F3EF] border-4 border-black rounded-xl p-1 sm:p-1.5 shadow-[4px_4px_0px_#111] grid grid-cols-2 gap-1 sm:gap-1.5"
+      className="w-full min-w-0 bg-neutral-100 p-1 border border-neutral-300 rounded-lg grid grid-cols-2 gap-1"
       aria-label="Navigasi utama"
     >
       {tabs.map((tab) => {
@@ -18,11 +18,10 @@ export default function AppTabs({ activeTab, onChange }) {
             key={tab.id}
             type="button"
             onClick={() => onChange(tab.id)}
-            className={`w-full min-w-0 py-2.5 sm:py-3.5 px-1.5 sm:px-3 rounded-lg border-3 border-black font-black text-[10px] sm:text-sm uppercase tracking-wide transition-all ${
-              isActive
-                ? "bg-[#FFD23F] text-black shadow-[3px_3px_0px_#111]"
-                : "bg-white text-gray-500 hover:text-black hover:bg-gray-50"
-            }`}
+            className={`w-full min-w-0 py-2.5 sm:py-3 px-2 sm:px-3 text-xs sm:text-sm transition-all flex items-center justify-center ${isActive
+              ? "bg-white shadow-sm rounded-md text-black font-medium"
+              : "text-neutral-500 hover:text-neutral-900 rounded-md font-medium"
+              }`}
             aria-current={isActive ? "page" : undefined}
           >
             <span className="sm:hidden">{tab.short}</span>

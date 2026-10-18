@@ -43,9 +43,8 @@ export default function UploadZone({ onFileSelect, selectedFile }) {
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className={`border-4 border-black p-4 sm:p-8 text-center rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] sm:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer bg-amber-100 w-full min-w-0 min-h-[180px] sm:min-h-[220px] lg:min-h-0 h-full flex flex-col ${
-        isDragging ? 'bg-amber-200 border-dashed' : ''
-      }`}
+      className={`border-2 border-dashed border-neutral-300 bg-neutral-50 hover:bg-neutral-100 transition-colors rounded-2xl p-4 sm:p-8 text-center cursor-pointer w-full min-w-0 min-h-[180px] sm:min-h-[220px] lg:min-h-0 h-full flex flex-col items-center justify-center ${isDragging ? 'border-neutral-500 bg-neutral-100' : ''
+        }`}
     >
       <input
         type="file"
@@ -54,20 +53,20 @@ export default function UploadZone({ onFileSelect, selectedFile }) {
         className="hidden"
         onChange={handleFileChange}
       />
-      <label htmlFor="cvFile" className="cursor-pointer flex-1 flex flex-col items-center justify-center min-w-0 px-1">
+      <label htmlFor="cvFile" className="cursor-pointer flex-1 flex flex-col items-center justify-center min-w-0 w-full px-1">
         {selectedFile ? (
           <div className="min-w-0 w-full flex flex-col items-center">
-            <FileText size={48} strokeWidth={2} className="mb-3 text-emerald-600" />
-            <p className="font-bold text-base sm:text-lg mb-2">File Terpilih:</p>
-            <p className="underline font-mono text-sm sm:text-xl break-all">{selectedFile.name}</p>
-            <p className="text-xs sm:text-sm mt-2 text-gray-600">Klik atau drag untuk mengganti file</p>
+            <FileText size={44} strokeWidth={1.5} className="mb-3 text-neutral-800" />
+            <p className="font-semibold text-neutral-800 text-sm sm:text-base mb-1">File Terpilih:</p>
+            <p className="font-mono text-xs sm:text-sm text-neutral-700 bg-white border border-neutral-200 px-3 py-1.5 rounded-lg break-all max-w-full">{selectedFile.name}</p>
+            <p className="text-xs text-neutral-400 mt-2">Klik atau drag untuk mengganti file</p>
           </div>
         ) : (
           <div className="min-w-0 flex flex-col items-center">
-            <UploadCloud size={48} strokeWidth={2} className="mb-3 text-black" />
-            <p className="font-bold text-base sm:text-xl mb-2">Drag & Drop CV di sini</p>
-            <p className="text-xs sm:text-sm font-semibold">atau Klik untuk Telusuri File</p>
-            <p className="text-[11px] sm:text-xs text-gray-500 mt-3 sm:mt-4">Mendukung format PDF & DOCX (Maks 5MB)</p>
+            <UploadCloud size={44} strokeWidth={1.5} className="mb-3 text-neutral-500" />
+            <p className="font-semibold text-neutral-600 text-sm sm:text-base mb-1">Drag & Drop CV di sini</p>
+            <p className="text-xs sm:text-sm text-neutral-500">atau Klik untuk Telusuri File</p>
+            <p className="text-[11px] sm:text-xs text-neutral-400 mt-3 sm:mt-4">Mendukung format PDF & DOCX (Maks 5MB)</p>
           </div>
         )}
       </label>

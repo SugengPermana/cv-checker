@@ -56,12 +56,18 @@ export async function POST(request) {
       return NextResponse.json({ success: true, data: reviewResult });
     } catch (aiError) {
       console.error("Gemini AI Error:", aiError);
+      const isHighDemand =
+        aiError.message?.includes("503") ||
+        aiError.message?.includes("high demand") ||
+        aiError.message?.includes("UNAVAILABLE");
+
       return NextResponse.json(
         {
-          error:
-            " Terjadi kesalahan saat memproses data dengan AI. Silahkan coba lagi.",
+          error: isHighDemand
+            ? "Server AI sedang mengalami lonjakan trafik sementara (503 High Demand). Silakan klik 'Upload Ulang CV' atau coba beberapa saat lagi."
+            : aiError.message || "Terjadi kesalahan saat memproses data dengan AI. Silahkan coba lagi.",
         },
-        { status: 500 }
+        { status: isHighDemand ? 503 : 500 }
       );
     }
   } catch (error) {

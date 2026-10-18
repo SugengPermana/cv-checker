@@ -182,20 +182,63 @@ ${cvText}
 """
 `;
 
-    const result = await ai.models.generateContent({
-      model: 'gemini-3.5-flash',
-      contents: prompt,
-      config: {
-        responseMimeType: 'application/json',
-      }
-    });
+    const candidateModels = [
+      'gemini-3.6-flash',
+      'gemini-3.5-flash',
+      'gemini-2.5-flash'
+    ];
 
-    const responseText = result.text.trim();
-    return JSON.parse(responseText);
+    let lastErr = null;
+
+    for (const modelName of candidateModels) {
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        try {
+          const result = await ai.models.generateContent({
+            model: modelName,
+            contents: prompt,
+            config: {
+              responseMimeType: 'application/json',
+            },
+          });
+
+          const rawText = result?.text?.trim() || '';
+          if (!rawText) {
+            throw new Error('Hasil analisis kosong dari model AI.');
+          }
+
+          // Strip code fences if present
+          const cleanJson = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+          return JSON.parse(cleanJson);
+        } catch (err) {
+          lastErr = err;
+          const errMsg = err?.message || String(err);
+          const isHighDemand =
+            errMsg.includes('503') ||
+            errMsg.includes('high demand') ||
+            errMsg.includes('UNAVAILABLE') ||
+            errMsg.includes('429') ||
+            errMsg.includes('RESOURCE_EXHAUSTED');
+
+          console.warn(
+            `[geminiPrompt] Model ${modelName} percobaan ${attempt} gagal: ${errMsg}`
+          );
+
+          // If temporary high demand, wait with exponential backoff
+          if (isHighDemand && attempt < 3) {
+            const delayMs = attempt * 1500;
+            await new Promise((r) => setTimeout(r, delayMs));
+            continue;
+          }
+
+          // If not temporary or attempts exhausted for this model, try next model
+          break;
+        }
+      }
+    }
+
+    throw lastErr || new Error('Terjadi kesalahan saat menghubungi AI. Silakan coba lagi.');
   } catch (err) {
     console.error("[geminiPrompt] Gemini API call failed:", err.message);
-    // Re-throw sehingga caller (Route Handler) bisa handle dan kasih pesan error ke user.
-    // TIDAK fallback diam-diam agar user tidak terima hasil palsu.
     throw new Error(err.message || 'Terjadi kesalahan saat menghubungi AI. Silakan coba lagi.');
   }
 }

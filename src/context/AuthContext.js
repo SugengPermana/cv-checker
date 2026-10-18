@@ -8,10 +8,10 @@ const AuthContext = createContext({
   profile: null,
   loading: true,
   configured: false,
-  signIn: async () => {},
-  signUp: async () => {},
-  signOut: async () => {},
-  refreshProfile: async () => {},
+  signIn: async () => { },
+  signUp: async () => { },
+  signOut: async () => { },
+  refreshProfile: async () => { },
 });
 
 export function AuthProvider({ children }) {
